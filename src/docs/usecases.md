@@ -1,6 +1,4 @@
-# Use cases and case studies
-
-See also [this thread](https://github.com/mapping-commons/sssom/discussions)
+# Use Cases and Case Studies
 
 | Name                                                                         | Link                                                                                                                                                                                              |
 |------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -11,3 +9,6 @@ See also [this thread](https://github.com/mapping-commons/sssom/discussions)
 | Microbial traits                                                             | [repository](https://github.com/mapping-commons/microbial-trait-mappings)                                                                                                                         | 
 | Biomappings                                                                  | [repository](https://github.com/biomappings/biomappings), [biomappings.sssom.tsv](https://w3id.org/biopragmatics/biomappings/sssom/biomappings.sssom.tsv)                                         |
 | Clinical mappings                                                            | [discussion](https://docs.google.com/document/d/1p7MVn0UGro6SMgnCfi70BOYgrDRoNkEjpXXAl8_hYXw/edit)                                                                                                |
+
+See also [this thread](https://github.com/mapping-commons/sssom/discussions), where
+the community highlights uses of SSSOM.
