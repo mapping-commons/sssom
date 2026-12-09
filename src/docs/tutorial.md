@@ -164,11 +164,11 @@ As a first pass, you are tasked to map the food items (kinds of apples) in your 
 To complete this tutorial, we need the following tools:
 
 1. A table editor. In this tutorial we will use [Google Sheets](https://docs.google.com/spreadsheets/u/0/). Manually curating mappings is often done in a collaborative fashion. We like Google Sheets because it allows multiple people to edit the same mapping set at once.
-1. OPTIONAL: The [SSSOM toolkit](https://mapping-commons.github.io/sssom-py) installed (requires python 3.9+).
+1. OPTIONAL: The [sssom-py](https://mapping-commons.github.io/sssom-py) installed (requires Python 3.11+).
 
 #### Creating a first draft of the mappings
 
-First create a google sheet with the following columns:
+First create a Google Sheet with the following columns:
 
 | subject_id | subject_label | predicate_id | object_id | object_label | mapping_justification | mapping_date | author_id | subject_source | subject_source_version | object_source | object_source_version | confidence |
 |------------|---------------|--------------|-----------|--------------|-----------------------|--------------|-----------|----------------|------------------------|---------------|-----------------------|------------|
@@ -231,7 +231,7 @@ Given our mapping of [Gala apple (whole)](https://www.ebi.ac.uk/ols/ontologies/f
 - What is, however, annoying is that there is also a ["apple (whole or parts)"](https://www.ebi.ac.uk/ols/ontologies/foodon/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FFOODON_03310788&viewMode=All&siblings=false) class. KEWL FOODS INC definitely has plans to introduce products involving sliced Gala apples!
 - FOODON does not have a concept of a sliced Gala apple.
 
-Again, our judgement as curators is asked here. There is no "correct" or "wrong". To keep things consistent, we decide to map to the "whole" apple, but we take a mental note that this might change in the future. We also take a physical note to _document this design decision_ as a comment.
+Again, our judgment as curators is asked here. There is no "correct" or "wrong". To keep things consistent, we decide to map to the "whole" apple, but we take a mental note that this might change in the future. We also take a physical note to _document this design decision_ as a comment.
 
 | subject_id   | subject_label | predicate_id    | object_id       | object_label       | confidence | comment                                                                                             |
 |--------------|---------------|-----------------|-----------------|--------------------|------------|-----------------------------------------------------------------------------------------------------|
@@ -346,7 +346,7 @@ SSSOM distinguishes between `mapping` and `mapping_set` metadata, i.e. metadata 
 **Mapping set metadata**. In this tutorial, only `mapping_set_id`, `mapping_set_version`, `license` and `mapping_set_description` are purely `mapping_set` metadata. Everything else is considered `mapping` metadata.
 Mapping set metadata is captured in [YAML](https://yaml.org/) format. For this tutorial, we will capture the following:
 
-```
+```yaml
 mapping_set_id: https://w3id.org/sssom/tutorial/example1.sssom.tsv
 license: https://creativecommons.org/licenses/by/4.0/
 mapping_set_version: "2022-06-01"
@@ -370,12 +370,12 @@ The `curie_map` (better known as "prefix map") is another key concept in SSSOM (
 2. Expanding and resolving identifiers. Some identifier schemes like the one in the OBO Foundry, Wikidata and many others, resolve identifiers to a page on the web. This allows people (and sometimes machines) to look up additional information about an entity on the web. For example, when we expand FOODON:00002473 to http://purl.obolibrary.org/obo/FOODON_00002473, we can look this URI up in a browser.
 3. Providing a recipe for creating RDF resources from CURIEs. RDF requires an entity to be represented by a full URI, e.g. <http://purl.obolibrary.org/obo/FOODON_00002473>. In this case, you can think of the `curie_map` in essence as a set of RDF [prefix declarations](https://www.w3.org/TR/1999/REC-xml-names-19990114/#NT-Prefix). This is only important if your use case requires serialisation into RDF.
 
-This concludes the manual curation tutorial. Next, we will process the two mapping sets using "SSSOM python toolkit" (aka sssom-py).
+This concludes the manual curation tutorial. Next, we will process the two mapping sets using `sssom-py`.
 
 <a id="automated1"></a>
 ### Automated processing 1: Creating an embedded SSSOM file
 
-*Important note May 8 2022**: The SSSOM toolkit have not yet been updated to the most recent changes of the SSSOM data model. If you get an error `ValueError: match_type must be supplied`, you have to update your local installation.
+*Important note May 8th 2022**: The `sssom-py` have not yet been updated to the most recent changes of the SSSOM data model. If you get an error `ValueError: match_type must be supplied`, you have to update your local installation.
 
 #### Embedded vs external mode for SSSOM metadata
 
@@ -387,21 +387,21 @@ One problem with table formats like TSV or CSV, in contrast to more flexible tre
 2. Metadata about the mapping set is stored within the TSV file header. Basically, we introduce a number of rows at the top of the TSV file that we reserve for metadata. The disadvantage is that many parsers for such flat files do not know how to deal with a header like this.
 3. We keep metadata about tables and mapping sets separate, i.e. we keep one TSV file that contains the data and one YAML file that contains the mapping set metadata. This is often a good option, but keeping the two separate may cause a problem: in environments where the data is shared around (emailed, copied) the connection can get lost.
 
-In SSSOM, we opted for option 2 as the default, which we call "embedded mode" (the metadata is embedded). Most commands in the [SSSOM toolkit](https://github.com/mapping-commons/sssom-py) expect SSSOM files to be in embedded mode. However, we support option 3 (external mode) indirectly by providing operations to simply merge the two before other processing steps.
+In SSSOM, we opted for option 2 as the default, which we call "embedded mode" (the metadata is embedded). Most commands in [`sssom-py`](https://github.com/mapping-commons/sssom-py) expect SSSOM files to be in embedded mode. However, we support option 3 (external mode) indirectly by providing operations to simply merge the two before other processing steps.
 
-#### Converting an SSSOM file from from external to embedded mode
+#### Converting an SSSOM file from external to embedded mode
 
-If you do not have the SSSOM toolkit installed, [do so now](https://mapping-commons.github.io/sssom-py/installation/).
+If you do not have `sssom-py` installed, [do so now](https://mapping-commons.github.io/sssom-py/installation/).
 
 Download the food mappings created before. If you feel confident with your own mappings, feel free to use these instead.
 
 - [Mappings](https://raw.githubusercontent.com/mapping-commons/sssom/master/examples/external/example1.sssom.tsv)
 - [Metadata](https://raw.githubusercontent.com/mapping-commons/sssom/master/examples/external/example1.sssom.yml)
 
-Now you let's use SSSOM toolkit to merge these two:
+Now you let's use `sssom-py` to merge these two:
 
-```
-sssom parse example1.sssom.tsv -m example1.sssom.yml -o foodieinc-food.sssom.tsv
+```console
+$ sssom parse example1.sssom.tsv -m example1.sssom.yml -o foodieinc-food.sssom.tsv
 ```
 
 If you open `foodieinc-food.sssom.tsv`, you will see:
@@ -436,8 +436,8 @@ KF_FOOD:F004	braeburn	skos:broadMatch	FOODON:00002473	apple (whole)	semapv:Manua
 
 We will now convert the embedded SSSOM file we created before into JSON:
 
-```
-sssom convert foodieinc-food.sssom.tsv --output-format json -o foodieinc-food.sssom.json
+```console
+$ sssom convert foodieinc-food.sssom.tsv --output-format json -o foodieinc-food.sssom.json
 ```
 
 While the JSON format is [not yet stable](https://github.com/mapping-commons/sssom/issues/102), it is close to completion.
@@ -446,8 +446,8 @@ While the JSON format is [not yet stable](https://github.com/mapping-commons/sss
 
 The last part of this tutorial concerns one of the main motivations of using a controlled metadata model for mappings: versioning. One key concern for data management, and mapping management in particular, is to be able under understand the evolution of mappings over time. While this command is not stable yet, we can use it to understand the difference between two mappings sets: `sssom diff`. Let us try to look at the difference between an old version of our foodie-inc mapping set and our new one:
 
-```
-sssom diff foodieinc-food.sssom.tsv ../embedded/foodie-inc-2022-05-01.sssom.tsv -o diff.sssom.tsv
+```console
+$ sssom diff foodieinc-food.sssom.tsv ../embedded/foodie-inc-2022-05-01.sssom.tsv -o diff.sssom.tsv
 ```
 
 The outcome gives us the following information:

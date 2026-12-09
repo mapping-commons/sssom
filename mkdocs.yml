@@ -69,7 +69,7 @@ nav:
           - Mapping Justifications: mapping-justifications.md
           - How to use mapping predicates: mapping-predicates.md
           - Set up a mapping registry/commons: mapping-commons.md
-          - A basic guide for the SSSOM toolkit: toolkit.md
+          - A basic guide for the sssom-py: toolkit.md
           - 5-Star Entity Mappings - Cheatsheet: 5star-mappings.md
           - Matching tool implementation guide:
               matching-tool-implementation-guide.md
