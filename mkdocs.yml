@@ -80,6 +80,7 @@ nav:
       - Reference:
           - Glossary: glossary.md
   - Related documentation: related-documentation.md
+  - Team: team.md
   - Funding: funding.md
 
 site_url: https://mapping-commons.github.io/sssom/
