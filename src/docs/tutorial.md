@@ -164,7 +164,7 @@ As a first pass, you are tasked to map the food items (kinds of apples) in your 
 To complete this tutorial, we need the following tools:
 
 1. A table editor. In this tutorial we will use [Google Sheets](https://docs.google.com/spreadsheets/u/0/). Manually curating mappings is often done in a collaborative fashion. We like Google Sheets because it allows multiple people to edit the same mapping set at once.
-1. OPTIONAL: The [sssom-py](https://mapping-commons.github.io/sssom-py) installed (requires Python 3.11+).
+1. OPTIONAL: install [sssom-py](https://mapping-commons.github.io/sssom-py).
 
 #### Creating a first draft of the mappings
 
@@ -374,8 +374,6 @@ This concludes the manual curation tutorial. Next, we will process the two mappi
 
 <a id="automated1"></a>
 ### Automated processing 1: Creating an embedded SSSOM file
-
-*Important note May 8th 2022**: The `sssom-py` have not yet been updated to the most recent changes of the SSSOM data model. If you get an error `ValueError: match_type must be supplied`, you have to update your local installation.
 
 #### Embedded vs external mode for SSSOM metadata
 
