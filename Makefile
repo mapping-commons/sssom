@@ -50,6 +50,8 @@ gen-project: $(PYMODEL)
 	$(RUN) gen-project \
 		--exclude owl --exclude java \
 		-d $(DEST) $(SOURCE_SCHEMA_PATH) && mv $(DEST)/*.py $(PYMODEL)
+	# reformats the output project/prefixmap/sssom_schema.yaml
+	npx prettier --check --prose-wrap always --write "$(DEST)/**/*.yaml"
 
 test: validate-schema
 	$(RUN) gen-project \
