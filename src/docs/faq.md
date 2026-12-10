@@ -1,7 +1,7 @@
 # Frequently Asked Questions (FAQ)
 
 <a id="why"></a>
-## Why should our mappings be FAIR and carefully standardised?
+## Why should our mappings be FAIR and carefully standardized?
 
 Mappings are frequently created on an ad-hoc basis, using simple two-column spreadsheets where the first column corresponds to the subject of the mapping, and the second column to the object of the mapping. This is insufficient for a variety of reasons:
 
@@ -12,12 +12,12 @@ Mappings are frequently created on an ad-hoc basis, using simple two-column spre
 Currently, mappings are created by a variety of systems, manually curated and automatic, and we need a way to efficiently collect and combine them. Mapping sets and mappings with quality provenance metadata allow us to trace faulty mappings to the source and correct them in a way that _all_ users of the mapping set will profit from it.
 
 ## Is there a central repository of SSSOM files?
-The idea of a mapping commons is to provide mappings in a decentralised fashion akin to OBO ontologies. A mapping commons collects 
+The idea of a mapping commons is to provide mappings in a decentralized fashion akin to OBO ontologies. A mapping commons collects 
 mappings relevant to a particular community, either by reference (i.e. pulling in mapping sets already published elsewhere), or directly
 maintained at the mapping commons ([example](https://github.com/mapping-commons/mh_mapping_initiative)). 
 Their integration as part of a repository (mapping server) would look like [EBI's Ontology X-ref Browser](https://www.ebi.ac.uk/spot/oxo/) 
 or [BioPortal](https://www.bioontology.org/wiki/BioPortal_Mappings),
-but the exact scope of these repositories is _use case dependent_ - EBI may chose to show cross references from and to ontologies loaded into OLS, 
+but the exact scope of these repositories is _use case dependent_ - EBI may choose to show cross-references from and to ontologies loaded into OLS, 
 while BioPortal chooses to show a different set of mappings. The plan is to update EBI's OxO to support the full SSSOM data model, drawing curated
 mappings from a variety of mapping commons, by Summer 2022 - but its unlikely that one central place will index all available mappings.
 
@@ -30,12 +30,13 @@ offering issue trackers and an active community incorporating changes.
 That said, it is unlikely that all existing mappings will be maintained by the source directly. For example, we expect to maintain the SSSOM mappings
 derived from the vast majority of OBO ontology xrefs as a downstream task ([example](https://github.com/mapping-commons/ols-mapping-commons)).
 
-## How dependent are we on the sssom-py toolkit?
+## How dependent are we on `sssom-py`?
+
 SSSOM follows the core design principle that mapping tables should be (a) self-contained, i.e. including its prefix maps similar to a turtle file, 
 and (b) readable by normal data science toolkits. An SSSOM table can be read with pandas using the `comment='#'` parameter 
-(with one caveat, which is that `#` must be used as a character _solely_ to denote comments), or a very simply combination of a yaml reader and pandas. 
+(with one caveat, which is that `#` must be used as a character _solely_ to denote comments), or a very simply combination of a YAML reader and pandas. 
 
-The SSSOM toolkit however offers some extra functionality, like export to JSON-LD, or RDF or import from other frequently used format.
+`sssom-py` however offers some extra functionality, like export to JSON-LD, or RDF or import from other frequently used format.
 
 ## Is the concept of a "mapping server" equivalent, complementary, or antagonistic to the existing ontology repositories? 
 A (SSSOM) mapping server is a repository for mappings that enables the browsing of existing mappings, exposing all (or some relevant subset of) SSSOM metadata as search

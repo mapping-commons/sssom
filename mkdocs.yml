@@ -55,7 +55,6 @@ nav:
           - Hashing mapping records: spec-support-hashing.md
           - Applying Chaining Rules: chaining-rules.md
           - Inference: inference.md
-  - Resources for contributors: contributing.md
   - Resources for users:
       - FAQ: faq.md
       - Community:
@@ -69,7 +68,7 @@ nav:
           - Mapping Justifications: mapping-justifications.md
           - How to use mapping predicates: mapping-predicates.md
           - Set up a mapping registry/commons: mapping-commons.md
-          - A basic guide for the SSSOM toolkit: toolkit.md
+          - A basic guide for sssom-py: toolkit.md
           - 5-Star Entity Mappings - Cheatsheet: 5star-mappings.md
           - Matching tool implementation guide:
               matching-tool-implementation-guide.md
@@ -80,6 +79,8 @@ nav:
       - Reference:
           - Glossary: glossary.md
   - Related documentation: related-documentation.md
+  - Resources for contributors: contributing.md
+  - Team: team.md
   - Funding: funding.md
 
 site_url: https://mapping-commons.github.io/sssom/

@@ -166,11 +166,11 @@ justifications, see the
 #### Validating your SSSOM files
 
 To check that your SSSOM files are valid, you can use the
-[SSSOM Toolkit](toolkit.md) (also known as `sssom-py`). After
+[`sssom-py`](toolkit.md). After
 [installing it](https://mapping-commons.github.io/sssom-py/installation/),
 you can validate a file like this:
 
-```bash
+```console
 $ wget https://w3id.org/biopragmatics/biomappings/sssom/biomappings.sssom.tsv
 $ pip install sssom
 $ sssom validate biomappings.sssom.tsv
@@ -188,18 +188,18 @@ for details.
 
 #### Converting SSSOM files into other formats
 
-The SSSOM Toolkit can convert your TSV mapping sets into other formats:
+`sssom-py` can convert your TSV mapping sets into other formats:
 
-```bash
-sssom convert my-mappings.sssom.tsv --output my-mappings.owl --output-format owl
-sssom convert my-mappings.sssom.tsv --output my-mappings.json --output-format json
+```shell
+$ sssom convert my-mappings.sssom.tsv --output my-mappings.owl --output-format owl
+$ sssom convert my-mappings.sssom.tsv --output my-mappings.json --output-format json
 ```
 
 [sssom-java's `sssom-cli`](https://incenp.org/dvlpt/sssom-java/sssom-cli/examples.html)
 can also convert between formally defined SSSOM serialisation formats (TSV,
 JSON, and RDF/Turtle).
 
-For detailed information about the different serialisation formats, see
+For detailed information about the different serialization formats, see
 [SSSOM/TSV](spec-formats-tsv.md), [OWL/RDF](spec-formats-owl.md), and
 [JSON](spec-formats-json.md).
 
@@ -222,8 +222,9 @@ _do_ with them?
 
 #### Programmatic access with sssom-py
 
-The [SSSOM Toolkit](https://mapping-commons.github.io/sssom-py) provides a
-Python API for loading, manipulating, and querying mapping sets:
+[`sssom-py`](https://mapping-commons.github.io/sssom-py) provides a
+Python API for loading, manipulating, and querying mapping sets
+through dataframes.
 
 ```python
 from sssom.parsers import parse_sssom_table
@@ -239,31 +240,31 @@ df = msdf.df
 print(df.head())
 ```
 
-#### Common operations with the SSSOM Toolkit
+#### Common operations with the `sssom-py`
 
-The SSSOM Toolkit CLI supports a range of useful operations. Here are some of
+The `sssom-py` CLI supports a range of useful operations. Here are some of
 the most common ones:
 
 - **Merging** mapping sets from different sources into one:
 
-  ```bash
-  sssom merge mappings1.sssom.tsv mappings2.sssom.tsv --output merged.sssom.tsv
+  ```console
+  $ sssom merge mappings1.sssom.tsv mappings2.sssom.tsv --output merged.sssom.tsv
   ```
 
 - **Filtering** mappings, for example by predicate:
 
-  ```bash
-  sssom filter my-mappings.sssom.tsv --predicate_id skos:exactMatch -o exact-only.sssom.tsv
+  ```console
+  $ sssom filter my-mappings.sssom.tsv --predicate_id skos:exactMatch -o exact-only.sssom.tsv
   ```
 
 - **Diffing** two mapping sets to see what changed:
 
-  ```bash
-  sssom diff mappings-v1.sssom.tsv mappings-v2.sssom.tsv --output diff.tsv
+  ```console
+  $ sssom diff mappings-v1.sssom.tsv mappings-v2.sssom.tsv --output diff.tsv
   ```
 
-For a more detailed walkthrough, see the [SSSOM Toolkit guide](toolkit.md) and
-the [sssom-py documentation](https://mapping-commons.github.io/sssom-py).
+For a more detailed walkthrough, see the `sssom-py` [guide](toolkit.md) and
+the [documentation](https://mapping-commons.github.io/sssom-py).
 
 #### Using SSSOM in Java with sssom-java
 
@@ -320,7 +321,7 @@ The
 comes with built-in support for SSSOM. If you are maintaining an ontology using
 the ODK, you can manage your mappings alongside your ontology source files and
 have them automatically validated as part of your build process. For an example,
-see the how
+see how
 [Uberon manages its mappings](https://github.com/obophenotype/uberon/blob/master/src/ontology/uberon-odk.yaml).
 
 ### Where to go from here
@@ -329,7 +330,7 @@ see the how
   to curate SSSOM mapping sets from scratch.
 - [Mapping justifications](mapping-justifications.md) - learn how to construct
   more nuanced mapping justifications.
-- [SSSOM Toolkit guide](toolkit.md) - learn how to use the SSSOM command line
+- [`sssom-py` guide](toolkit.md) - learn how to use the `sssom-py` command line
   tools.
 - [SSSOM data model](spec-model.md) - the full specification of the SSSOM data
   model.
