@@ -1,8 +1,8 @@
-## Pistoia Seminar 2022: A Simple Standard for Sharing Ontological Mappings (SSSOM)
+# Pistoia Seminar 2022: A Simple Standard for Sharing Ontological Mappings (SSSOM)
 
 Where: Virtual
 
-When: 28th April 2022
+When: April 28th, 2022
 
 Speaker: Nicolas Matentzoglu, PhD, Independent Contractor, Semantic Web and Knowledge Graphs expert
 
