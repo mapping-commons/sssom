@@ -966,53 +966,6 @@
 
             
           
-            
-              
-  
-  
-  
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_5_5" type="checkbox" id="__nav_5_5" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_5_5">
-          Reference
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Reference" data-md-level="2">
-        <label class="md-nav__title" for="__nav_5_5">
-          <span class="md-nav__icon md-icon"></span>
-          Reference
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../glossary/" class="md-nav__link">
-        Glossary
-      </a>
-    </li>
-  
-
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-            
-          
         </ul>
       </nav>
     </li>
@@ -1169,7 +1122,7 @@
 <li>Carefully consider if a piece of metadata should be applied on <a href="https://mapping-commons.github.io/sssom/Mapping/">mapping</a> or <a href="https://mapping-commons.github.io/sssom/MappingSet/">mapping set</a> level. As a rule of thumb, if a piece of metadata applies to absolutely all mappings in the target set, then consider adding it as metadata to the mapping set, to safe space.</li>
 <li>Justifications in the sense of this guide comprise a <em>category</em> (documented in the <a href="https://mapping-commons.github.io/sssom/mapping_justification/">mapping_justification</a> field), which is represented as a specific matching activity such as "lexical matching", "logical matching", "manual mapping curation", etc, a confidence value that represents the amount of confidence the justification contributes to the perceived truthfulness of a mapping, and additional metadata that provide additional provenance.</li>
 <li>The basic vocabulary for the justification category is the <a href="https://github.com/mapping-commons/semantic-mapping-vocabulary">Semantic Mapping Vocabulary</a>. Feel free to use the <a href="https://github.com/mapping-commons/semantic-mapping-vocabulary/issues">issue tracker</a> to request new categories to be added. There is a fast turnaround.</li>
-<li>The goal of providing mapping justifications is to enable cross-purpose reuse of mappings, sharing of mappings and <a href="../glossary/">mapping reconciliation</a>. Mapping justifications make individual mapping decisions transparent.</li>
+<li>The goal of providing mapping justifications is to enable cross-purpose reuse of mappings, sharing of mappings and <a href="glossary.md">mapping reconciliation</a>. Mapping justifications make individual mapping decisions transparent.</li>
 <li>Adding justifications is always valuable, even if <strong>not all detailed metadata is provided</strong>.</li>
 <li>Many justifications are combinations of other justifications. For example, we may decide that a match is justified if (a) there is a lexical match and (b) the surrounding graph-structure is isomorphic or (c) the entities involved share the same properties. In this case, we should add individual justifications for each individual justification. The <a href="https://mapping-commons.github.io/sssom/confidence/">confidence</a> value expresses how <strong>confident the specific justification makes you feel about the truthfulness of the mapping</strong>. If a joint probability is calculated from multiple justifications, add a separate justification for that, e.g. <a href="https://w3id.org/semapv/vocab/CompositeMatching">semapv:CompositeMatching</a>.</li>
 <li>In the SSSOM TSV formats, every row corresponds to a justification, not a mapping. So the same mapping with three justifications will result in three rows in the SSSOM TSV file.</li>
