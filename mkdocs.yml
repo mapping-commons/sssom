@@ -77,8 +77,6 @@ nav:
               tutorials/omop-mappings.md
           - How to assess mapping confidence: confidence-model.md
           - Identifying mapping records: record-identifiers.md
-      - Reference:
-          - Glossary: glossary.md
   - Related documentation: related-documentation.md
   - Funding: funding.md
 
