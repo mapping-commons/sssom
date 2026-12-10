@@ -1,4 +1,4 @@
-## Getting started
+# Getting started
 
 - First, create a virtual environment of your choice. If you need assistance with virtual environments, [here's a guide](https://berkeleybop.github.io/best_practice/python_environments) to help you.
 - Install the [cruft](https://github.com/cruft/cruft) package. Cruft enables keeping projects up-to-date with future updates made to this original template.
