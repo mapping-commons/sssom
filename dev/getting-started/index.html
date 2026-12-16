@@ -254,6 +254,8 @@
       <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           Getting started
@@ -270,6 +272,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -278,14 +282,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#getting-started-with-sssom" class="md-nav__link">
-    Getting Started with SSSOM
-  </a>
-  
-    <nav class="md-nav" aria-label="Getting Started with SSSOM">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#creating-sssom-files" class="md-nav__link">
     Creating SSSOM files
   </a>
@@ -309,7 +305,7 @@
         
           <li class="md-nav__item">
   <a href="#mapping-predicates" class="md-nav__link">
-    Mapping predicates
+    Mapping Predicates
   </a>
   
 </li>
@@ -323,14 +319,14 @@
         
           <li class="md-nav__item">
   <a href="#mapping-justifications" class="md-nav__link">
-    Mapping justifications
+    Mapping Justifications
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#validating-your-sssom-files" class="md-nav__link">
-    Validating your SSSOM files
+  <a href="#validating-sssom" class="md-nav__link">
+    Validating SSSOM
   </a>
   
 </li>
@@ -353,8 +349,8 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#using-sssom-files" class="md-nav__link">
     Using SSSOM files
   </a>
@@ -394,16 +390,11 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#where-to-go-from-here" class="md-nav__link">
     Where to go from here
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1136,6 +1127,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1144,14 +1137,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#getting-started-with-sssom" class="md-nav__link">
-    Getting Started with SSSOM
-  </a>
-  
-    <nav class="md-nav" aria-label="Getting Started with SSSOM">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#creating-sssom-files" class="md-nav__link">
     Creating SSSOM files
   </a>
@@ -1175,7 +1160,7 @@
         
           <li class="md-nav__item">
   <a href="#mapping-predicates" class="md-nav__link">
-    Mapping predicates
+    Mapping Predicates
   </a>
   
 </li>
@@ -1189,14 +1174,14 @@
         
           <li class="md-nav__item">
   <a href="#mapping-justifications" class="md-nav__link">
-    Mapping justifications
+    Mapping Justifications
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#validating-your-sssom-files" class="md-nav__link">
-    Validating your SSSOM files
+  <a href="#validating-sssom" class="md-nav__link">
+    Validating SSSOM
   </a>
   
 </li>
@@ -1219,8 +1204,8 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#using-sssom-files" class="md-nav__link">
     Using SSSOM files
   </a>
@@ -1260,16 +1245,11 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#where-to-go-from-here" class="md-nav__link">
     Where to go from here
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1292,14 +1272,12 @@
 
 
 
-  <h1>Getting started</h1>
-
-<h2 id="getting-started-with-sssom">Getting Started with SSSOM</h2>
+<h1 id="getting-started-with-sssom">Getting Started with SSSOM</h1>
 <p>Pre-requisites:</p>
 <ul>
 <li>You know <a href="../explanation/mappings/">what a mapping is</a>.</li>
 </ul>
-<h3 id="creating-sssom-files">Creating SSSOM files</h3>
+<h2 id="creating-sssom-files">Creating SSSOM files</h2>
 <p>SSSOM files are typically created as spreadsheets and shared as TSV files. Tools
 exist to translate SSSOM files in TSV format into other formats such as JSON and
 RDF. The ability to curate SSSOM files as spreadsheets makes them accessible,
@@ -1389,7 +1367,7 @@ license or description:</p>
 </code></pre>
 <p>You can look at an example TSV file
 <a href="https://github.com/mapping-commons/sssom/blob/master/examples/embedded/mp-hp-exact-0.0.1.sssom.tsv">on GitHub</a>.</p>
-<h4 id="basic-anatomy-of-a-mapping">Basic anatomy of a mapping</h4>
+<h3 id="basic-anatomy-of-a-mapping">Basic anatomy of a mapping</h3>
 <p><img alt="SSSOM basic architecture" src="../images/sssom-mapping.png" /></p>
 <p>You should think of a mapping in the SSSOM-sense as a triple between a subject
 (the "mapping source") and an object (the "mapping target") via a predicate
@@ -1398,7 +1376,7 @@ associated with it, like who created it (creator_id), and when, and how
 confident we are in its truthfulness.</p>
 <p>Conceptually, we consider the sum total of all metadata collected for a mapping
 its "justification" - essentially the "evidence" provided towards the mapping.</p>
-<h4 id="identifiers-in-sssom">Identifiers in SSSOM</h4>
+<h3 id="identifiers-in-sssom">Identifiers in SSSOM</h3>
 <p>SSSOM files use so-called CURIEs (Compact URIs) to identify the subject and
 object of a mapping. As you can see in the example in the previous section, the
 object of the first mapping is <code>MP:0000111</code>, a term from the Mammalian Phenotype
@@ -1416,7 +1394,7 @@ we first expand it to <code>http://purl.obolibrary.org/obo/MP_0000111</code>.</p
 CURIEs are much more readable than full URIs/URLs, making your mapping files more compact and easier to work with.
 All prefixes used in your CURIEs must be declared in the <code>curie_map</code>.</p>
 </div>
-<h4 id="mapping-predicates">Mapping predicates</h4>
+<h3 id="mapping-predicates">Mapping Predicates</h3>
 <p>The <code>predicate_id</code> specifies the mapping relation between subject and object.
 Any predicate identifier may be used, but if you are just getting started, it is
 best to stick to the
@@ -1452,7 +1430,7 @@ most frequently used ones are:</p>
 </tr>
 </tbody>
 </table>
-<h4 id="basic-sssom-metadata">Basic SSSOM Metadata</h4>
+<h3 id="basic-sssom-metadata">Basic SSSOM Metadata</h3>
 <p>Every SSSOM mapping set has two levels of metadata: metadata about the <em>mapping
 set</em> as a whole, and metadata about each <em>individual mapping</em>.</p>
 <p><strong>Required metadata for the mapping set</strong> (see <a href="../MappingSet/">MappingSet</a> for
@@ -1513,7 +1491,7 @@ description of all fields):</p>
 <code>object_label</code>, <code>confidence</code>, <code>author_id</code>, <code>mapping_date</code>, and <code>comment</code>.</p>
 <p>For a comprehensive list, see the
 <a href="../#quick-reference-for-mapping-metadata">Quick reference for mapping metadata</a>.</p>
-<h4 id="mapping-justifications">Mapping justifications</h4>
+<h3 id="mapping-justifications">Mapping Justifications</h3>
 <p>Every mapping in SSSOM must come with a justification - an indication of <em>how</em>
 the mapping was established. You can think of it as the "evidence type" for the
 mapping. Justifications are terms from the
@@ -1556,7 +1534,7 @@ the right choice. For more detail on how to construct more nuanced
 justifications, see the
 <a href="../mapping-justifications/">Guide to using Mapping Justifications</a>.</p>
 <p><a id="validating-your-sssom-files"></a></p>
-<h4 id="validating-your-sssom-files">Validating your SSSOM files</h4>
+<h3 id="validating-sssom">Validating SSSOM</h3>
 <p>To check that your SSSOM files are valid, you can use the
 <a href="../toolkit/"><code>sssom-py</code></a>. After
 <a href="https://mapping-commons.github.io/sssom-py/installation/">installing it</a>,
@@ -1573,7 +1551,7 @@ types.</p>
 validate SSSOM files. See the
 <a href="https://incenp.org/dvlpt/sssom-java/sssom-cli/examples.html">sssom-cli examples</a>
 for details.</p>
-<h4 id="converting-sssom-files-into-other-formats">Converting SSSOM files into other formats</h4>
+<h3 id="converting-sssom-files-into-other-formats">Converting SSSOM files into other formats</h3>
 <p><code>sssom-py</code> can convert your TSV mapping sets into other formats:</p>
 <pre><code class="language-shell">$ sssom convert my-mappings.sssom.tsv --output my-mappings.owl --output-format owl
 $ sssom convert my-mappings.sssom.tsv --output my-mappings.json --output-format json
@@ -1584,7 +1562,7 @@ JSON, and RDF/Turtle).</p>
 <p>For detailed information about the different serialization formats, see
 <a href="../spec-formats-tsv/">SSSOM/TSV</a>, <a href="../spec-formats-owl/">OWL/RDF</a>, and
 <a href="../spec-formats-json/">JSON</a>.</p>
-<h4 id="storing-and-sharing-sssom-files">Storing and sharing SSSOM files</h4>
+<h3 id="storing-and-sharing-sssom-files">Storing and sharing SSSOM files</h3>
 <p>SSSOM files are plain text (TSV), so they can be stored and version-controlled
 just like any other text file, for example in a GitHub repository. If your
 mappings are converted to RDF, they can also be loaded into a triple store or
@@ -1593,10 +1571,10 @@ ontology repository.</p>
 or Google Sheets, and then convert to TSV. For many people this will be the
 easiest way to work with mapping files. Those with GitHub Actions experience can
 automate the conversion whenever source files change.</p>
-<h3 id="using-sssom-files">Using SSSOM files</h3>
+<h2 id="using-sssom-files">Using SSSOM files</h2>
 <p>So far we have focused on how to <em>create</em> SSSOM files. But what can you actually
 <em>do</em> with them?</p>
-<h4 id="programmatic-access-with-sssom-py">Programmatic access with sssom-py</h4>
+<h3 id="programmatic-access-with-sssom-py">Programmatic access with sssom-py</h3>
 <p><a href="https://mapping-commons.github.io/sssom-py"><code>sssom-py</code></a> provides a
 Python API for loading, manipulating, and querying mapping sets
 through dataframes.</p>
@@ -1612,7 +1590,7 @@ print(msdf.metadata)
 df = msdf.df
 print(df.head())
 </code></pre>
-<h4 id="common-operations-with-the-sssom-py">Common operations with the <code>sssom-py</code></h4>
+<h3 id="common-operations-with-the-sssom-py">Common operations with the <code>sssom-py</code></h3>
 <p>The <code>sssom-py</code> CLI supports a range of useful operations. Here are some of
 the most common ones:</p>
 <ul>
@@ -1632,7 +1610,7 @@ the most common ones:</p>
   $ sssom diff mappings-v1.sssom.tsv mappings-v2.sssom.tsv --output diff.tsv</code></p>
 <p>For a more detailed walkthrough, see the <code>sssom-py</code> <a href="../toolkit/">guide</a> and
 the <a href="https://mapping-commons.github.io/sssom-py">documentation</a>.</p>
-<h4 id="using-sssom-in-java-with-sssom-java">Using SSSOM in Java with sssom-java</h4>
+<h3 id="using-sssom-in-java-with-sssom-java">Using SSSOM in Java with sssom-java</h3>
 <p><a href="https://github.com/gouttegd/sssom-java">sssom-java</a> is a Java implementation of
 SSSOM developed by Damien Goutte-Gattat. It provides reading and writing support
 for SSSOM/TSV and JSON formats, and can be used as a library in your own Java
@@ -1668,7 +1646,7 @@ writer.write(ms);
 cross-references from OWL ontologies into SSSOM format, inject mapping-derived
 axioms into ontologies, and more. For the full documentation, see the
 <a href="https://incenp.org/dvlpt/sssom-java/">sssom-java homepage</a>.</p>
-<h4 id="using-sssom-in-the-ontology-development-kit-odk">Using SSSOM in the Ontology Development Kit (ODK)</h4>
+<h3 id="using-sssom-in-the-ontology-development-kit-odk">Using SSSOM in the Ontology Development Kit (ODK)</h3>
 <p>The
 <a href="https://github.com/INCATools/ontology-development-kit">Ontology Development Kit (ODK)</a>
 comes with built-in support for SSSOM. If you are maintaining an ontology using
@@ -1676,7 +1654,7 @@ the ODK, you can manage your mappings alongside your ontology source files and
 have them automatically validated as part of your build process. For an example,
 see how
 <a href="https://github.com/obophenotype/uberon/blob/master/src/ontology/uberon-odk.yaml">Uberon manages its mappings</a>.</p>
-<h3 id="where-to-go-from-here">Where to go from here</h3>
+<h2 id="where-to-go-from-here">Where to go from here</h2>
 <ul>
 <li><a href="../tutorial/">Detailed SSSOM curation tutorial</a> - a step-by-step guide on how
   to curate SSSOM mapping sets from scratch.</li>
