@@ -1,8 +1,8 @@
 ## Contact
 
 The preferred way to contact the SSSOM team is through the
-[issue tracker](https://github.com/mapping-commons/issues) (for problems with
-SSSOM) or the
+[issue tracker](https://github.com/mapping-commons/sssom/issues)
+(for problems with SSSOM) or the
 [GitHub discussion forums](https://github.com/mapping-commons/sssom/discussions)
 (for general questions).
 

@@ -1,3 +1,5 @@
+# Training
+
 - [Elevator pitch](#elevator)
 - [Tutorials and Guides](#guides)
 - [Related tutorials](#related)
