@@ -189,9 +189,11 @@ reviewer agreement:
 import matplotlib.pyplot as plt
 import numpy as np
 
+
 def aggregate(c: float, r: float) -> float:
     w = np.abs(r)
     return (1 - w) * c + w * (r + 1) / 2
+
 
 reviewer, creator = np.meshgrid(np.linspace(-1, 1, 100), np.linspace(0, 1, 100))
 z = aggregate(creator, reviewer)
