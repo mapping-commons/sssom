@@ -475,7 +475,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-versionable">Class: Versionable</h1>
-<p><em>Metamodel extension class to manage slots that may not exist in all versions of the model.</em></p>
+<p><em>Metamodel extension class to manage schema elements that may not exist in all versions of the model.</em></p>
 <p>URI: <a href="https://w3id.org/sssom/Versionable">sssom:Versionable</a></p>
 <div class="mermaid"> classDiagram
     class Versionable
@@ -500,7 +500,7 @@
 <tr>
 <td><a href="../added_in/">added_in</a></td>
 <td>0..1 <br/> <a href="../SssomVersionEnum/">SssomVersionEnum</a></td>
-<td>The version of the specification in which the slot was added</td>
+<td>The version of the specification in which the element was added</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -534,15 +534,16 @@
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: Versionable
-description: Metamodel extension class to manage slots that may not exist in all versions
-  of the model.
+description: Metamodel extension class to manage schema elements that may not exist
+  in all versions of the model.
 from_schema: https://w3id.org/sssom/schema/
 rank: 1000
 attributes:
   added_in:
     name: added_in
-    description: The version of the specification in which the slot was added. If
-      not specified, the slot must be assumed to have been added in version 1.0.
+    description: The version of the specification in which the element was added.
+      If not specified, the element must be assumed to have been present since version
+      1.0.
     from_schema: https://w3id.org/sssom/schema/
     rank: 1000
     domain_of:
@@ -555,15 +556,16 @@ class_uri: sssom:Versionable
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: Versionable
-description: Metamodel extension class to manage slots that may not exist in all versions
-  of the model.
+description: Metamodel extension class to manage schema elements that may not exist
+  in all versions of the model.
 from_schema: https://w3id.org/sssom/schema/
 rank: 1000
 attributes:
   added_in:
     name: added_in
-    description: The version of the specification in which the slot was added. If
-      not specified, the slot must be assumed to have been added in version 1.0.
+    description: The version of the specification in which the element was added.
+      If not specified, the element must be assumed to have been present since version
+      1.0.
     from_schema: https://w3id.org/sssom/schema/
     rank: 1000
     owner: Versionable
