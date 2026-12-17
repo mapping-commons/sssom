@@ -1044,13 +1044,7 @@ rules:
       subject_label:
         name: subject_label
         required: true
-- preconditions:
-    slot_conditions:
-      subject_type:
-        name: subject_type
-        none_of:
-        - equals_string: rdfs literal
-  postconditions:
+  elseconditions:
     slot_conditions:
       subject_id:
         name: subject_id
@@ -1065,13 +1059,7 @@ rules:
       object_label:
         name: object_label
         required: true
-- preconditions:
-    slot_conditions:
-      object_type:
-        name: object_type
-        none_of:
-        - equals_string: rdfs literal
-  postconditions:
+  elseconditions:
     slot_conditions:
       object_id:
         name: object_id
@@ -2315,13 +2303,7 @@ rules:
       subject_label:
         name: subject_label
         required: true
-- preconditions:
-    slot_conditions:
-      subject_type:
-        name: subject_type
-        none_of:
-        - equals_string: rdfs literal
-  postconditions:
+  elseconditions:
     slot_conditions:
       subject_id:
         name: subject_id
@@ -2336,13 +2318,7 @@ rules:
       object_label:
         name: object_label
         required: true
-- preconditions:
-    slot_conditions:
-      object_type:
-        name: object_type
-        none_of:
-        - equals_string: rdfs literal
-  postconditions:
+  elseconditions:
     slot_conditions:
       object_id:
         name: object_id
