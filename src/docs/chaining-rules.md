@@ -1,4 +1,4 @@
-## SSSOM Mapping Chains
+# SSSOM Mapping Chains
 
 The goal of this document is to capture all obvious mapping chaining rules that could be applied to SSSOM, 
 and later delivered as part of `sssom toolkit`. 
