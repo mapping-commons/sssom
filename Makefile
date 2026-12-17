@@ -52,6 +52,7 @@ gen-project: $(PYMODEL)
 		-d $(DEST) $(SOURCE_SCHEMA_PATH) && mv $(DEST)/*.py $(PYMODEL)
 	# reformats the output project/prefixmap/sssom_schema.yaml
 	npx prettier --check --prose-wrap always --write "$(DEST)/**/*.yaml"
+	uvx ruff@0.17.7 format src/
 
 test: validate-schema
 	$(RUN) gen-project \
