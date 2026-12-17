@@ -52,7 +52,7 @@ chimes in with helpful advice if you have questions.
 
 - Read the [introduction](https://mapping-commons.github.io/sssom/introduction/)
 - Do the [SSSOM tutorial](https://mapping-commons.github.io/sssom/tutorial/)
-- Read about the [SSSOM toolkit](https://mapping-commons.github.io/sssom-py),
+- Read about [`sssom-py`](https://mapping-commons.github.io/sssom-py),
   which is managed
   [in a different repo](https://github.com/mapping-commons/sssom-py)
 
@@ -84,7 +84,7 @@ the information it asks for helps us resolve issues faster.
 - **Decide whether the issue should be reported in the tracker for the
   [SSSOM data model](https://github.com/mapping-commons/sssom/issues) or the
   tracker for the
-  [SSSOM toolkit](https://github.com/mapping-commons/sssom-py/issues)**.
+  [`sssom-py`](https://github.com/mapping-commons/sssom-py/issues)**.
 - **Perform a
   [cursory search](https://github.com/mapping-commons/sssom/issues)** to see if
   the problem has already been reported. If it has **and the issue is still
@@ -120,7 +120,7 @@ the problem:
 
 Include details about your configuration and environment:
 
-- **Which version of SSSOM toolkit/model are you using?** You can get the exact
+- **Which version of `sssom-py`/model are you using?** You can get the exact
   version by running `sssom --version` in your terminal
 - **What's the name and version of the OS you're using**?
 
@@ -150,15 +150,54 @@ recommended that evolution of the 1.x branch be limited to this type of changes
 only, and that other changes be reserved for a hypothetical version 2.0.
 
 In addition, new slots and new enumeration values must be marked with a
-`added_in` annotation indicating the version in which the slot will be
-introduced, as in the following example:
+`added_in` annotation indicating the version in which the slot or enumeration
+value will be introduced.
+
+See for example the `record_id` slot, which was added in version 1.1:
 
 ```yaml
-my_new_slot:
-  instantiates:
-    - sssom:Versionable
-  annotations:
-    added_in: "1.1"
+slots:
+  record_id:
+    instantiates:
+      - sssom:Versionable
+    annotations:
+      added_in: "1.1"
+```
+
+Or the `composed entity expression` value for the `entity_type_enum`:
+
+```yaml
+enums:
+  entity_type_enum:
+    permissible_values:
+      composed entity expression:
+        instantiates:
+          - sssom:Versionable
+        annotations:
+          added_in: "1.1"
+```
+
+When a slot that already existed in a previous version is added to a class that
+did not use that slot before, the `added_in` annotation must be added to a
+`slot_usage` re-definition. See for example the `similarity_measure` slot,
+which has existed since version 1.0 but was only added to the `mapping set`
+class in version 1.1:
+
+```yaml
+classes:
+  mapping set:
+    slots:
+      # Add the slot to the class
+      - similarity_measure
+      # Other slots...
+
+    slot_usage:
+      # Add the added_in annotation
+      similarity_measure:
+        instantiates:
+          - sssom:Versionable
+        annotations:
+          added_in: "1.1"
 ```
 
 ### Pull Requests
@@ -244,7 +283,7 @@ SSSOM-Py. To do so:
 4. Forcefully install your _local_ version of `sssom-schema` in the newly
    initialized environment:
 
-   ```sh
+   ```console
    $ uv pip install /path/to/your/sssom/repository
    ```
 
@@ -255,7 +294,7 @@ SSSOM-Py. To do so:
 
 5. Run SSSOM-Py’s test suite:
 
-   ```sh
+   ```console
    $ uv run --all-extras pytest
    ```
 

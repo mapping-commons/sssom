@@ -1,11 +1,11 @@
-## OHDSI Symposium 2022: There are no "good" mappings.
+# OHDSI Symposium 2022: There are no "good" mappings.
 
 Where:
 
 - https://www.ohdsi.org/ohdsi2022symposium/
 - https://www.ohdsi.org/ohdsi2022-workgroup-activities/
 
-When: 15th October 2022
+When: October 15th, 2022
 
 Speaker: Nicolas Matentzoglu, Melissa Haendel, Tiffany Callahan
 

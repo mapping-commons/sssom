@@ -1,10 +1,10 @@
-## Getting Started with SSSOM
+# Getting Started with SSSOM
 
 Pre-requisites:
 
 - You know [what a mapping is](explanation/mappings.md).
 
-### Creating SSSOM files
+## Creating SSSOM files
 
 SSSOM files are typically created as spreadsheets and shared as TSV files. Tools
 exist to translate SSSOM files in TSV format into other formats such as JSON and
@@ -55,7 +55,7 @@ license or description:
 You can look at an example TSV file
 [on GitHub](https://github.com/mapping-commons/sssom/blob/master/examples/embedded/mp-hp-exact-0.0.1.sssom.tsv).
 
-#### Basic anatomy of a mapping
+### Basic anatomy of a mapping
 
 ![SSSOM basic architecture](images/sssom-mapping.png)
 
@@ -68,7 +68,7 @@ confident we are in its truthfulness.
 Conceptually, we consider the sum total of all metadata collected for a mapping
 its "justification" - essentially the "evidence" provided towards the mapping.
 
-#### Identifiers in SSSOM
+### Identifiers in SSSOM
 
 SSSOM files use so-called CURIEs (Compact URIs) to identify the subject and
 object of a mapping. As you can see in the example in the previous section, the
@@ -88,7 +88,7 @@ we first expand it to `http://purl.obolibrary.org/obo/MP_0000111`.
     CURIEs are much more readable than full URIs/URLs, making your mapping files more compact and easier to work with.
     All prefixes used in your CURIEs must be declared in the `curie_map`.
 
-#### Mapping predicates
+### Mapping Predicates
 
 The `predicate_id` specifies the mapping relation between subject and object.
 Any predicate identifier may be used, but if you are just getting started, it is
@@ -104,7 +104,7 @@ most frequently used ones are:
 | `skos:closeMatch`   | The two are similar enough to be interchangeable in some contexts, but not all. |
 | `skos:relatedMatch` | The two are associated in some way, but not interchangeable.                    |
 
-#### Basic SSSOM Metadata
+### Basic SSSOM Metadata
 
 Every SSSOM mapping set has two levels of metadata: metadata about the _mapping
 set_ as a whole, and metadata about each _individual mapping_.
@@ -137,7 +137,7 @@ Other commonly used mapping-level metadata includes `subject_label`,
 For a comprehensive list, see the
 [Quick reference for mapping metadata](index.md#quick-reference-for-mapping-metadata).
 
-#### Mapping justifications
+### Mapping Justifications
 
 Every mapping in SSSOM must come with a justification - an indication of _how_
 the mapping was established. You can think of it as the "evidence type" for the
@@ -163,14 +163,14 @@ justifications, see the
 
 <a id="validating-your-sssom-files"></a>
 
-#### Validating your SSSOM files
+### Validating SSSOM
 
 To check that your SSSOM files are valid, you can use the
-[SSSOM Toolkit](toolkit.md) (also known as `sssom-py`). After
+[`sssom-py`](toolkit.md). After
 [installing it](https://mapping-commons.github.io/sssom-py/installation/),
 you can validate a file like this:
 
-```bash
+```console
 $ wget https://w3id.org/biopragmatics/biomappings/sssom/biomappings.sssom.tsv
 $ pip install sssom
 $ sssom validate biomappings.sssom.tsv
@@ -186,24 +186,24 @@ validate SSSOM files. See the
 [sssom-cli examples](https://incenp.org/dvlpt/sssom-java/sssom-cli/examples.html)
 for details.
 
-#### Converting SSSOM files into other formats
+### Converting SSSOM files into other formats
 
-The SSSOM Toolkit can convert your TSV mapping sets into other formats:
+`sssom-py` can convert your TSV mapping sets into other formats:
 
-```bash
-sssom convert my-mappings.sssom.tsv --output my-mappings.owl --output-format owl
-sssom convert my-mappings.sssom.tsv --output my-mappings.json --output-format json
+```shell
+$ sssom convert my-mappings.sssom.tsv --output my-mappings.owl --output-format owl
+$ sssom convert my-mappings.sssom.tsv --output my-mappings.json --output-format json
 ```
 
 [sssom-java's `sssom-cli`](https://incenp.org/dvlpt/sssom-java/sssom-cli/examples.html)
 can also convert between formally defined SSSOM serialisation formats (TSV,
 JSON, and RDF/Turtle).
 
-For detailed information about the different serialisation formats, see
+For detailed information about the different serialization formats, see
 [SSSOM/TSV](spec-formats-tsv.md), [OWL/RDF](spec-formats-owl.md), and
 [JSON](spec-formats-json.md).
 
-#### Storing and sharing SSSOM files
+### Storing and sharing SSSOM files
 
 SSSOM files are plain text (TSV), so they can be stored and version-controlled
 just like any other text file, for example in a GitHub repository. If your
@@ -215,15 +215,16 @@ or Google Sheets, and then convert to TSV. For many people this will be the
 easiest way to work with mapping files. Those with GitHub Actions experience can
 automate the conversion whenever source files change.
 
-### Using SSSOM files
+## Using SSSOM files
 
 So far we have focused on how to _create_ SSSOM files. But what can you actually
 _do_ with them?
 
-#### Programmatic access with sssom-py
+### Programmatic access with sssom-py
 
-The [SSSOM Toolkit](https://mapping-commons.github.io/sssom-py) provides a
-Python API for loading, manipulating, and querying mapping sets:
+[`sssom-py`](https://mapping-commons.github.io/sssom-py) provides a
+Python API for loading, manipulating, and querying mapping sets
+through dataframes.
 
 ```python
 from sssom.parsers import parse_sssom_table
@@ -239,33 +240,33 @@ df = msdf.df
 print(df.head())
 ```
 
-#### Common operations with the SSSOM Toolkit
+### Common operations with the `sssom-py`
 
-The SSSOM Toolkit CLI supports a range of useful operations. Here are some of
+The `sssom-py` CLI supports a range of useful operations. Here are some of
 the most common ones:
 
 - **Merging** mapping sets from different sources into one:
 
-  ```bash
-  sssom merge mappings1.sssom.tsv mappings2.sssom.tsv --output merged.sssom.tsv
+  ```console
+  $ sssom merge mappings1.sssom.tsv mappings2.sssom.tsv --output merged.sssom.tsv
   ```
 
 - **Filtering** mappings, for example by predicate:
 
-  ```bash
-  sssom filter my-mappings.sssom.tsv --predicate_id skos:exactMatch -o exact-only.sssom.tsv
+  ```console
+  $ sssom filter my-mappings.sssom.tsv --predicate_id skos:exactMatch -o exact-only.sssom.tsv
   ```
 
 - **Diffing** two mapping sets to see what changed:
 
-  ```bash
-  sssom diff mappings-v1.sssom.tsv mappings-v2.sssom.tsv --output diff.tsv
+  ```console
+  $ sssom diff mappings-v1.sssom.tsv mappings-v2.sssom.tsv --output diff.tsv
   ```
 
-For a more detailed walkthrough, see the [SSSOM Toolkit guide](toolkit.md) and
-the [sssom-py documentation](https://mapping-commons.github.io/sssom-py).
+For a more detailed walkthrough, see the `sssom-py` [guide](toolkit.md) and
+the [documentation](https://mapping-commons.github.io/sssom-py).
 
-#### Using SSSOM in Java with sssom-java
+### Using SSSOM in Java with sssom-java
 
 [sssom-java](https://github.com/gouttegd/sssom-java) is a Java implementation of
 SSSOM developed by Damien Goutte-Gattat. It provides reading and writing support
@@ -313,23 +314,23 @@ cross-references from OWL ontologies into SSSOM format, inject mapping-derived
 axioms into ontologies, and more. For the full documentation, see the
 [sssom-java homepage](https://incenp.org/dvlpt/sssom-java/).
 
-#### Using SSSOM in the Ontology Development Kit (ODK)
+### Using SSSOM in the Ontology Development Kit (ODK)
 
 The
 [Ontology Development Kit (ODK)](https://github.com/INCATools/ontology-development-kit)
 comes with built-in support for SSSOM. If you are maintaining an ontology using
 the ODK, you can manage your mappings alongside your ontology source files and
 have them automatically validated as part of your build process. For an example,
-see the how
+see how
 [Uberon manages its mappings](https://github.com/obophenotype/uberon/blob/master/src/ontology/uberon-odk.yaml).
 
-### Where to go from here
+## Where to go from here
 
 - [Detailed SSSOM curation tutorial](tutorial.md) - a step-by-step guide on how
   to curate SSSOM mapping sets from scratch.
 - [Mapping justifications](mapping-justifications.md) - learn how to construct
   more nuanced mapping justifications.
-- [SSSOM Toolkit guide](toolkit.md) - learn how to use the SSSOM command line
+- [`sssom-py` guide](toolkit.md) - learn how to use the `sssom-py` command line
   tools.
 - [SSSOM data model](spec-model.md) - the full specification of the SSSOM data
   model.
