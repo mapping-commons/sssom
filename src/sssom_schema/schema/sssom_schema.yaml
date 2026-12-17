@@ -1425,12 +1425,7 @@ classes:
           slot_conditions:
             subject_label:
               required: true
-      - preconditions:
-          slot_conditions:
-            subject_type:
-              none_of:
-                - equals_string: "rdfs literal"
-        postconditions:
+        elseconditions:
           slot_conditions:
             subject_id:
               required: true
@@ -1442,12 +1437,7 @@ classes:
           slot_conditions:
             object_label:
               required: true
-      - preconditions:
-          slot_conditions:
-            object_type:
-              none_of:
-                - equals_string: "rdfs literal"
-        postconditions:
+        elseconditions:
           slot_conditions:
             object_id:
               required: true
