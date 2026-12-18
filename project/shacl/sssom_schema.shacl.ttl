@@ -308,7 +308,7 @@ _:c14n167 rdf:first owl:Class ;
 	rdf:rest _:c14n168 .
 _:c14n168 rdf:first owl:ObjectProperty ;
 	rdf:rest _:c14n169 .
-_:c14n169 rdf:first owl:DatatypeProperty ;
+_:c14n169 rdf:first owl:DataProperty ;
 	rdf:rest _:c14n170 .
 _:c14n17 sh:description "The type of the predicate used to map the subject and object entities." ;
 	sh:in _:c14n215 ;
@@ -342,7 +342,7 @@ _:c14n18 sh:datatype rdfs:Resource ;
 	sh:path sssom:object_match_field .
 _:c14n180 rdf:first owl:ObjectProperty ;
 	rdf:rest _:c14n181 .
-_:c14n181 rdf:first owl:DatatypeProperty ;
+_:c14n181 rdf:first owl:DataProperty ;
 	rdf:rest _:c14n182 .
 _:c14n182 rdf:first owl:AnnotationProperty ;
 	rdf:rest _:c14n183 .
@@ -372,7 +372,7 @@ _:c14n191 rdf:first owl:Class ;
 	rdf:rest _:c14n192 .
 _:c14n192 rdf:first owl:ObjectProperty ;
 	rdf:rest _:c14n193 .
-_:c14n193 rdf:first owl:DatatypeProperty ;
+_:c14n193 rdf:first owl:DataProperty ;
 	rdf:rest _:c14n194 .
 _:c14n194 rdf:first owl:AnnotationProperty ;
 	rdf:rest _:c14n195 .
@@ -406,7 +406,7 @@ _:c14n203 rdf:first owl:Class ;
 	rdf:rest _:c14n204 .
 _:c14n204 rdf:first owl:ObjectProperty ;
 	rdf:rest _:c14n205 .
-_:c14n205 rdf:first owl:DatatypeProperty ;
+_:c14n205 rdf:first owl:DataProperty ;
 	rdf:rest _:c14n206 .
 _:c14n206 rdf:first owl:AnnotationProperty ;
 	rdf:rest _:c14n207 .
@@ -436,7 +436,7 @@ _:c14n215 rdf:first owl:Class ;
 	rdf:rest _:c14n216 .
 _:c14n216 rdf:first owl:ObjectProperty ;
 	rdf:rest _:c14n217 .
-_:c14n217 rdf:first owl:DatatypeProperty ;
+_:c14n217 rdf:first owl:DataProperty ;
 	rdf:rest _:c14n218 .
 _:c14n218 rdf:first owl:AnnotationProperty ;
 	rdf:rest _:c14n219 .
@@ -465,7 +465,7 @@ _:c14n227 rdf:first owl:Class ;
 	rdf:rest _:c14n228 .
 _:c14n228 rdf:first owl:ObjectProperty ;
 	rdf:rest _:c14n229 .
-_:c14n229 rdf:first owl:DatatypeProperty ;
+_:c14n229 rdf:first owl:DataProperty ;
 	rdf:rest _:c14n230 .
 _:c14n23 sh:description "The version of the SSSOM specification a mapping set is compliant with." ;
 	sh:in _:c14n239 ;

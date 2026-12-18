@@ -472,7 +472,7 @@
         },
         {
           "text": "owl data property",
-          "meaning": "owl:DatatypeProperty"
+          "meaning": "owl:DataProperty"
         },
         {
           "text": "owl annotation property",
