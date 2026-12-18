@@ -1080,7 +1080,7 @@ class EntityTypeEnum(EnumDefinitionImpl):
         setattr(
             cls,
             "owl data property",
-            PermissibleValue(text="owl data property", meaning=OWL["DataProperty"]),
+            PermissibleValue(text="owl data property", meaning=OWL["DatatypeProperty"]),
         )
         setattr(
             cls,

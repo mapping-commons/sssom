@@ -81,16 +81,16 @@ linkml:Sparqlpath xsd:string
           dc1:creator @<EntityReference> * ;
           <creator_label> @linkml:String * ;
           dc1:license @<NonRelativeURI> ? ;
-          <subject_type> [ owl:Class owl:ObjectProperty owl:DataProperty owl:AnnotationProperty owl:NamedIndividual skos:Concept
-             rdfs:Resource rdfs:Class rdfs:Literal rdfs:Datatype rdf:Property <ComposedEntityExpression> ] ? ;
+          <subject_type> [ owl:Class owl:ObjectProperty owl:DatatypeProperty owl:AnnotationProperty owl:NamedIndividual
+             skos:Concept rdfs:Resource rdfs:Class rdfs:Literal rdfs:Datatype rdf:Property <ComposedEntityExpression> ] ? ;
           <subject_source> @<EntityReference> ? ;
           <subject_source_version> @linkml:String ? ;
-          <object_type> [ owl:Class owl:ObjectProperty owl:DataProperty owl:AnnotationProperty owl:NamedIndividual skos:Concept
+          <object_type> [ owl:Class owl:ObjectProperty owl:DatatypeProperty owl:AnnotationProperty owl:NamedIndividual skos:Concept
              rdfs:Resource rdfs:Class rdfs:Literal rdfs:Datatype rdf:Property <ComposedEntityExpression> ] ? ;
           <object_source> @<EntityReference> ? ;
           <object_source_version> @linkml:String ? ;
-          <predicate_type> [ owl:Class owl:ObjectProperty owl:DataProperty owl:AnnotationProperty owl:NamedIndividual skos:Concept
-             rdfs:Resource rdfs:Class rdfs:Literal rdfs:Datatype rdf:Property <ComposedEntityExpression> ] ? ;
+          <predicate_type> [ owl:Class owl:ObjectProperty owl:DatatypeProperty owl:AnnotationProperty owl:NamedIndividual
+             skos:Concept rdfs:Resource rdfs:Class rdfs:Literal rdfs:Datatype rdf:Property <ComposedEntityExpression> ] ? ;
           <mapping_provider> @<NonRelativeURI> ? ;
           <mapping_source> @<EntityReference> ? ;
           <mapping_cardinality> [ <https://w3id.org/sssom/MappingCardinalityEnum#1%3A1>
@@ -152,16 +152,16 @@ linkml:Sparqlpath xsd:string
           dc1:creator @<EntityReference> * ;
           <creator_label> @linkml:String * ;
           dc1:license @<NonRelativeURI> ;
-          <subject_type> [ owl:Class owl:ObjectProperty owl:DataProperty owl:AnnotationProperty owl:NamedIndividual skos:Concept
-             rdfs:Resource rdfs:Class rdfs:Literal rdfs:Datatype rdf:Property <ComposedEntityExpression> ] ? ;
+          <subject_type> [ owl:Class owl:ObjectProperty owl:DatatypeProperty owl:AnnotationProperty owl:NamedIndividual
+             skos:Concept rdfs:Resource rdfs:Class rdfs:Literal rdfs:Datatype rdf:Property <ComposedEntityExpression> ] ? ;
           <subject_source> @<EntityReference> ? ;
           <subject_source_version> @linkml:String ? ;
-          <object_type> [ owl:Class owl:ObjectProperty owl:DataProperty owl:AnnotationProperty owl:NamedIndividual skos:Concept
+          <object_type> [ owl:Class owl:ObjectProperty owl:DatatypeProperty owl:AnnotationProperty owl:NamedIndividual skos:Concept
              rdfs:Resource rdfs:Class rdfs:Literal rdfs:Datatype rdf:Property <ComposedEntityExpression> ] ? ;
           <object_source> @<EntityReference> ? ;
           <object_source_version> @linkml:String ? ;
-          <predicate_type> [ owl:Class owl:ObjectProperty owl:DataProperty owl:AnnotationProperty owl:NamedIndividual skos:Concept
-             rdfs:Resource rdfs:Class rdfs:Literal rdfs:Datatype rdf:Property <ComposedEntityExpression> ] ? ;
+          <predicate_type> [ owl:Class owl:ObjectProperty owl:DatatypeProperty owl:AnnotationProperty owl:NamedIndividual
+             skos:Concept rdfs:Resource rdfs:Class rdfs:Literal rdfs:Datatype rdf:Property <ComposedEntityExpression> ] ? ;
           <mapping_provider> @<NonRelativeURI> ? ;
           <cardinality_scope> @linkml:String * ;
           <mapping_tool> @linkml:String ? ;
