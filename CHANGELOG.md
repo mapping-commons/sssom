@@ -23,6 +23,7 @@
 - Specify a standard SSSOM hashing function ([issue](https://github.com/mapping-commons/sssom/issues/436)).
 - Add `derived_from` slot ([issue](https://github.com/mapping-commons/sssom/issues/537)).
 - Clarify that 1:n and n:1 mapping records are always to be interpreted as independent records ([issue](https://github.com/mapping-commons/sssom/issues/540)).
+- Miscellaneous clarifications to the specification ([issue](https://github.com/mapping-commons/sssom/issues/601)).
 
 ## SSSOM version 1.0.0
 
