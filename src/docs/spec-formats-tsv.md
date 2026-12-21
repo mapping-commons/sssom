@@ -211,6 +211,7 @@ When writing the metadata block, a canonical SSSOM/TSV writer:
 
 * MUST embed the metadata block in the same file as the TSV section (no external metadata);
 * MUST NOT insert additional space characters between the initial `#` character and the YAML content;
+* MUST use exactly two space characters (U+0020) for each level of YAML indentation;
 * MUST serialise multi-valued slots as YAML “block sequences” ([YAML Specification §8.2.1](https://yaml.org/spec/1.2.2/#821-block-sequences)) – even when the list of values contains only one item;
 * MUST serialise scalar values in YAML “plain style” ([YAML Specification §7.3.3](https://yaml.org/spec/1.2.2/#733-plain-style)) whenever possible, otherwise in “double-quoted style” ([YAML Specification §7.3.1](https://yaml.org/spec/1.2.2/#731-double-quoted-style));
 * MUST serialise the slots in the order they appear in the [“Slots” table](MappingSet.md#slots), in the documentation for the `MappingSet` class;
