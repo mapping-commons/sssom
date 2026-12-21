@@ -155,7 +155,7 @@ Upon encountering a `match_type` slot, implementations supporting pre-1.0 versio
 | `match_type` value | `mapping_justification` value |
 | ------------------ | ----------------------------- |
 | Lexical            | semapv:LexicalMatching        |
-| Logical            | semapv:LogicalMatching        |
+| Logical            | semapv:LogicalReasoning       |
 | HumanCurated       | semapv:ManualMappingCuration  |
 | Complex            | semapv:CompositeMatching      |
 | Unspecified        | semapv:UnspecifiedMatching    |
