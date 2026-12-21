@@ -91,7 +91,7 @@ Converting extension values to string:
 | ----------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `xsd:string`            | No conversion needed, use the value directly                                                               |
 | `xsd:integer`           | Base 10 representation of the integer value                                                                |
-| `xsd:double`            | Apply the rules from the section [Formatting floating-point values](#formatting-floating-point-values)     |
+| `xsd:double`            | Apply the rules from the section [Formatting floating-point values](spec-formats-tsv.md#formatting-floats) |
 | `xsd:boolean`           | `true` or `false`                                                                                          |
 | `xsd:date`              | ISO-8601 representation: `YYYY-MM-DD`                                                                      |
 | `xsd:dateTime`          | ISO-8601 representation: `YYYY-MM-DDThh:mm:ssTZ` where `TZ` is the zone offset (e.g. `+01:00` or `-06:30`) |
@@ -111,34 +111,6 @@ function as defined in [RFC 9923](https://www.rfc-editor.org/rfc/rfc9923.html).
 Encode the hash computed in step 2 into uppercase hexadecimal, also known as
 Base16 encoding as defined in
 [RFC 4648](https://datatracker.ietf.org/doc/html/rfc4648#section-8).
-
-<a id="formatting-floats"></a>
-
-### Formatting floating-point values
-
-Whenever a floating-point number needs to be appended to the canonical
-S-expression built in Step 2 above, the following specific rules apply:
-
-1. The non-fractional part MUST NOT be omitted, even it is zero. For example,
-   `0.7` MUST NOT be written as `.7`.
-2. The fractional part MUST be truncated to _up to_ 3 digits _as needed_. If the
-   fractional part can be written in less than 3 digits, then it MUST NOT be
-   right-padded with zeros. For example, `0.7` MUST NOT be written as `0.700`.
-3. If the fractional part needs to be truncated, the value MUST be rounded to
-   the nearest value representable with 3 digits, rounding half away from zero.
-   This corresponds to the _roundTiesToAway_ mode as defined by [IEEE 754-2019
-   §4.3.1](https://doi.org/10.1109/IEEESTD.2019.8766229).
-
-The following table gives some examples of rounding after truncation:
-
-| Original value | Canonical representation |
-| -------------- | ------------------------ |
-| 0.7832...      | 0.783                    |
-| 0.7835...      | 0.784                    |
-| 0.7836...      | 0.784                    |
-| -0.7832...     | -0.783                   |
-| -0.7836...     | -0.784                   |
-| -0.7835...     | -0.784                   |
 
 ## Example
 
