@@ -50,27 +50,15 @@ The S-expression MUST be assembled as follows:
     3. If the slot is defined as a multi-valued slot (and even if it has only
        one value in the mapping record to hash):
         1. Append `(`.
-        2. Sort the list of values in lexicographical order and iterate over the
-           sorted values. For each value _V_, append `N:V`, where _N_ is the
-           length of _V_.
-        3. Append `)`.
-    4. If the slot is typed as a floating point number (e.g. `confidence`),
-       convert the value into a string _V_ according to the rules set forth in
-       the section
-       [Formatting floating-point values](#formatting-floating-point-values).
-       Then append `N:V`, where _N_ is the length of _V_.
-    5. If the slot is typed as an enumeration (e.g. `subject_type`), append
-       `N:ENUMVALUE`, where _ENUMVALUE_ is the allowed value in the enumeration
-       as specified in the LinkML model, and _N_ is the length of _ENUMVALUE_
-       (e.g. `9:owl class` for a possible value for the `subject_type` slot).
-    6. If the slot is typed as a date, append `10:YYYY-MM-DD`, where
-       _YYYY-MM-DD_ is the representation of the value in ISO-8601 format.
-    7. If the slot is typed as an entity reference, ensure the value is expanded
-       according to the mapping set’s prefix map and append `N:V`, where _V_ is
-       the expanded reference and _N_ is the length of the expanded reference.
-    8. If the slot is of any other type, append `N:V`, where _V_ is the string
-       value of the slot and _N_ is the length of the string value.
-    9. Append `)`.
+        2. Convert each value into a string _V_ according to the table below.
+        3. Sort the converted values in lexicographical order and iterate over
+           the sorted values. For each value _V_, append `N:V`, where _N_ is
+           the count of characters in _V_.
+        4. Append `)`.
+    4. If the slot is not multi-valued, convert its value into a string _V_
+       according to the table below and append `N:V`, where _N_ is the count
+       of characters in _V_.
+    5. Append `)`.
 3.  If the implementation support
     [extension slots](spec-model.md#non-standard-slots) and the mapping record
     does have such slots:
@@ -81,23 +69,26 @@ The S-expression MUST be assembled as follows:
            extension and _N_ is the length of the property.
         2. Use the table below to transform the extension value into a string
            _V_ based on the declared type of the extension.
-        3. Append `N:V)`, where _N_ is the length of the string value _V_.
+        3. Append `N:V)`, where _N_ is the count of characters in _V_.
     4. Append `))`.
 4.  Append `))`.
 
-Converting extension values to string:
+Converting single slot values to strings:
 
-| Declared extension type | Conversion to string                                                                                       |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `xsd:string`            | No conversion needed, use the value directly                                                               |
-| `xsd:integer`           | Base 10 representation of the integer value                                                                |
-| `xsd:double`            | Apply the rules from the section [Formatting floating-point values](spec-formats-tsv.md#formatting-floats) |
-| `xsd:boolean`           | `true` or `false`                                                                                          |
-| `xsd:date`              | ISO-8601 representation: `YYYY-MM-DD`                                                                      |
-| `xsd:dateTime`          | ISO-8601 representation: `YYYY-MM-DDThh:mm:ssTZ` where `TZ` is the zone offset (e.g. `+01:00` or `-06:30`) |
-| `xsd:anyURI`            | No conversion needed, use the value directly                                                               |
-| `linkml:Uriorcurie`     | Expand the value according to the set’s prefix map                                                         |
-| any other type          | unspecified                                                                                                |
+| Slot type or extension type hint | Conversion to string                                                                                        |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `xsd:string`                     | No conversion needed, use the value directly.                                                               |
+| `sssom:EntityReference`          | Expand the value according to the set’s prefix map.                                                         |
+| `linkml:Uriorcurie`              | Expand the value according to the set’s prefix map.                                                         |
+| `xsd:date`                       | ISO-8601 representation: `YYYY-MM-DD`.                                                                      |
+| `xsd:dateTime`                   | ISO-8601 representation: `YYYY-MM-DDThh:mm:ssTZ` where `TZ` is the zone offset (e.g. `+01:00` or `-06:30`). |
+| `xsd:integer`                    | Base 10 representation of the integer value.                                                                |
+| `xsd:float`                      | Apply the rules for the [canonical SSSOM/TSV format](spec-formats-tsv.md#formatting-floats).                |
+| `xsd:double`                     | Apply the rules for the [canonical SSSOM/TSV format](spec-formats-tsv.md#formatting-floats).                |
+| `xsd:anyURI`                     | No conversion needed, use the value directly.                                                               |
+| `xsd:boolean`                    | `true` or `false`.                                                                                          |
+| Any SSSOM enumeration            | Use the text of the permissible value as defined by the LinkML schema.                                      |
+| Any other type                   | Unspecified.                                                                                                |
 
 ### Step 2: Compute the FNV64 hash of the S-expression
 
