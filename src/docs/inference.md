@@ -58,6 +58,7 @@ in two scenarios:
    `mesh:C000089`-`skos:exactMatch`-`CHEBI:28646`-True quad.
 
 ```
+# version: 1.1
 # curie_map:
 #   cas:  	https://commonchemistry.cas.org/detail?cas_rn=
 #   CHEBI: http://purl.obolibrary.org/obo/CHEBI_
