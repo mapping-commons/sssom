@@ -603,14 +603,24 @@ slots:
     range: EntityReference
     multivalued: true
     examples:
-      - value: orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165
-        description: >-
-          The ORCID of the (multiple) creators of the mapping. Note that this is
-          how the example would look like specifically in the SSSOM/TSV format,
-          where multivalued slots such as `creator_id` are represented as single
-          strings containing `|`-separated values.
       - value: orcid:0000-0002-7356-1779
         description: The ORCID of the creator of the mapping.
+    annotations:
+      examples_tsv:
+        value:
+          - value: orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165
+            description: >-
+              The ORCIDs of two creators of a mapping, in the mappings block of
+              a SSSOM/TSV file, where the values of a multivalued slot are
+              separated by `|` characters.
+          - value: |-
+              #creator_id:
+              #  - orcid:0000-0002-7356-1779
+              #  - orcid:0000-0002-6601-2165
+            description: >-
+              The ORCIDs of two creators of a mapping set, in the metadata block
+              of a SSSOM/TSV file, where the values of a multivalued slot are
+              written as a YAML list.
   creator_label:
     description: >-
       A string representing the creator of this mapping. This should only be
@@ -622,14 +632,24 @@ slots:
     range: string
     multivalued: true
     examples:
-      - value: Nicolas Matentzoglu|Chris Mungall
-        description: >-
-          The human-readable names of the (multiple) creators of the mapping.
-          Note that this is how the example would look like specifically in the
-          SSSOM/TSV format, where multivalued slots such as `creator_label` are
-          represented as single strings containing `|`-separated values.
       - value: Nicolas Matentzoglu
         description: The human-readable name of the creator of the mapping.
+    annotations:
+      examples_tsv:
+        value:
+          - value: Nicolas Matentzoglu|Chris Mungall
+            description: >-
+              The human-readable names of two creators of a mapping, in the
+              mappings block of a SSSOM/TSV file, where the values of a
+              multivalued slot are separated by `|` characters.
+          - value: |-
+              #creator_label:
+              #  - Nicolas Matentzoglu
+              #  - Chris Mungall
+            description: >-
+              The human-readable names of two creators of a mapping set, in the
+              metadata block of a SSSOM/TSV file, where the values of a
+              multivalued slot are written as a YAML list.
   author_id:
     description:
       Identifies the persons or groups responsible for asserting the mappings.
@@ -638,14 +658,16 @@ slots:
     range: EntityReference
     multivalued: true
     examples:
-      - value: orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165
-        description: >-
-          The ORCID of the (multiple) authors of the mapping. Note that this is
-          how the example would look like specifically in the SSSOM/TSV format,
-          where multivalued slots such as `author_id` are represented as single
-          strings containing `|`-separated values.
       - value: orcid:0000-0002-7356-1779
         description: The ORCID of the author of the mapping.
+    annotations:
+      examples_tsv:
+        value:
+          - value: orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165
+            description: >-
+              The ORCIDs of two authors of a mapping, in the mappings block of a
+              SSSOM/TSV file, where the values of a multivalued slot are
+              separated by `|` characters.
   author_label:
     description: >-
       A string representing the author of this mapping. This should only be used
@@ -657,14 +679,16 @@ slots:
     range: string
     multivalued: true
     examples:
-      - value: Nicolas Matentzoglu|Chris Mungall
-        description: >-
-          The human-readable names of the (multiple) authors of the mapping.
-          Note that this is how the example would look like specifically in the
-          SSSOM/TSV format, where multivalued slots such as `author_label` are
-          represented as single strings containing `|`-separated values.
       - value: Nicolas Matentzoglu
         description: The human-readable name of the author of the mapping.
+    annotations:
+      examples_tsv:
+        value:
+          - value: Nicolas Matentzoglu|Chris Mungall
+            description: >-
+              The human-readable names of two authors of a mapping, in the
+              mappings block of a SSSOM/TSV file, where the values of a
+              multivalued slot are separated by `|` characters.
   reviewer_id:
     description:
       Identifies the persons or groups that reviewed and confirmed the mapping.
@@ -672,14 +696,16 @@ slots:
     range: EntityReference
     multivalued: true
     examples:
-      - value: orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165
-        description: >-
-          The ORCID of the (multiple) reviewers of the mapping. Note that this
-          is how the example would look like specifically in the SSSOM/TSV
-          format, where multivalued slots such as `reviewer_id` are represented
-          as single strings containing `|`-separated values.
       - value: orcid:0000-0002-7356-1779
         description: The ORCID of the reviewer of the mapping.
+    annotations:
+      examples_tsv:
+        value:
+          - value: orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165
+            description: >-
+              The ORCIDs of two reviewers of a mapping, in the mappings block of
+              a SSSOM/TSV file, where the values of a multivalued slot are
+              separated by `|` characters.
   reviewer_label:
     description: >-
       A string representing the reviewer of this mapping. This should only be
@@ -691,14 +717,16 @@ slots:
     range: string
     multivalued: true
     examples:
-      - value: Nicolas Matentzoglu|Chris Mungall
-        description: >-
-          The human-readable names of the (multiple) reviewers of the mapping.
-          Note that this is how the example would look like specifically in the
-          SSSOM/TSV format, where multivalued slots such as `reviewer_label` are
-          represented as single strings containing `|`-separated values.
       - value: Nicolas Matentzoglu
         description: The human-readable name of the reviewer of the mapping.
+    annotations:
+      examples_tsv:
+        value:
+          - value: Nicolas Matentzoglu|Chris Mungall
+            description: >-
+              The human-readable names of two reviewers of a mapping, in the
+              mappings block of a SSSOM/TSV file, where the values of a
+              multivalued slot are separated by `|` characters.
   license:
     description:
       A url to the license of the mapping. In absence of a license we assume no
@@ -841,18 +869,27 @@ slots:
     annotations:
       propagated: true
       added_in: "1.1"
+      examples_tsv:
+        value:
+          - value: "predicate_id|object_source"
+            description: >-
+              Indicates that mapping_cardinality is computed relatively to all
+              mappings that have the same predicate and the same object source,
+              in the mappings block of a SSSOM/TSV file, where the values of a
+              multivalued slot are separated by `|` characters.
+          - value: |-
+              #cardinality_scope:
+              #  - predicate_id
+              #  - object_source
+            description: >-
+              The same scope set on the mapping set, in the metadata block of a
+              SSSOM/TSV file, where the values of a multivalued slot are written
+              as a YAML list.
     examples:
       - value: predicate_id
         description: >-
           Indicates that mapping_cardinality is computed relatively to all
           mappings that have the same predicate.
-      - value: "predicate_id|object_source"
-        description: >-
-          Indicates that mapping_cardinality is computed relatively to all
-          mappings that have the same predicate and the same object source. Note
-          that this is how the example would look like specifically in the
-          SSSOM/TSV format, where multivalued slots like `cardinality_scope` are
-          represented as a single string containing `|`-separated values.
     see_also:
       - https://github.com/mapping-commons/sssom/issues/467
       - https://github.com/mapping-commons/sssom/blob/master/examples/schema/cardinality-scope-predicate.sssom.tsv
@@ -1200,6 +1237,21 @@ slots:
       - sssom:Versionable
     annotations:
       added_in: "1.1"
+      examples_tsv:
+        value:
+          - value: mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a|mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e
+            description:
+              The mappings mesh:C000089-skos:exactMatch-CHEBI:28646 and
+              CHEBI:28646-skos:exactMatch-cas:645-92-1, whose [mapping sameness
+              identifiers
+              (MSIs)](https://github.com/ts4nfdi/mapping-sameness-identifier)
+              are respectively
+              `mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a`
+              and
+              `mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e`,
+              can be used to infer mesh:C000089-skos:exactMatch-cas:645-92-1. In
+              the mappings block of a SSSOM/TSV file, the values of a
+              multivalued slot are separated by `|` characters.
     see_also:
       - https://github.com/mapping-commons/sssom/issues/537
       - https://github.com/mapping-commons/sssom/pull/548
@@ -1213,17 +1265,15 @@ slots:
           (MSI)](https://github.com/ts4nfdi/mapping-sameness-identifier)
           `36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a`, to
           get mapping CHEBI:28646-skos:exactMatch-mesh:C000089
-      - value: mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a|mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e
+      - value: mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e
         description:
-          The mappings mesh:C000089-skos:exactMatch-CHEBI:28646 and
-          CHEBI:28646-skos:exactMatch-cas:645-92-1, whose [mapping sameness
-          identifiers
-          (MSIs)](https://github.com/ts4nfdi/mapping-sameness-identifier) are
-          respectively
-          `mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a`
-          and
-          `mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e`,
-          can be used to infer mesh:C000089-skos:exactMatch-cas:645-92-1.
+          Used together with the previous value when the mapping
+          CHEBI:28646-skos:exactMatch-cas:645-92-1, represented with the
+          [mapping sameness identifier
+          (MSI)](https://github.com/ts4nfdi/mapping-sameness-identifier)
+          `bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e`, is
+          chained with mesh:C000089-skos:exactMatch-CHEBI:28646 to infer
+          mesh:C000089-skos:exactMatch-cas:645-92-1.
   see_also:
     description:
       A URL specific for the mapping instance. E.g. for kboom we have a
