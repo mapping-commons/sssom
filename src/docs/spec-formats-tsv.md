@@ -210,7 +210,7 @@ A canonical SSSOM/TSV writer:
 
 The following rules apply whenever a floating point value needs to be written:
 
-1. The non-fractional part MUST NOT be omitted, even it is zero. For example,
+1. The non-fractional part MUST NOT be omitted, even if it is zero. For example,
    `0.7` MUST NOT be written as `.7`.
 2. The fractional part MUST be truncated to _up to_ 3 digits _as needed_. If the
    fractional part can be written in less than 3 digits, then it MUST NOT be
@@ -258,7 +258,6 @@ In addition, if [extension slots](spec-model.md#non-standard-slots) are supporte
 When writing the mappings block, a canonical SSSOM/TSV writer:
 
 * MUST quote values only when needed, as per the rules in the [Quoting](#quoting) section;
-* MUST serialise floating point values with up to three digits as needed after the decimal point, rounding the last digit to the nearest neighbour (rounding up if both neighbours are equidistant);
 * MUST write the columns in the order the slots appear in the [“Slots” table](Mapping.md#slots), in the documentation for the `Mapping` class;
 * MUST sort the mappings in lexicographical order on all their slots, in the order the slots appear in the [“Slots” table](Mapping.md#slots).
 
