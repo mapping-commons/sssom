@@ -1713,6 +1713,12 @@ value is defined in the LinkML model as having an associated <code>meaning</code
 <p>as an alternative to</p>
 <pre><code class="language-ttl">?mapping sssom:predicate_modifier sssom:NegatedPredicate .
 </code></pre>
+<p>Implementations MAY accept <code>owl:DataProperty</code>
+(<code>http://www.w3.org/2002/07/owl#DataProperty</code>), as used by sets produced under
+SSSOM 1.0, as an alternative to <code>owl:DatatypeProperty</code> for the
+<code>owl data property</code> value of the <code>EntityTypeEnum</code> enumeration. Implementations,
+including those that target SSSOM 1.0, MUST NOT use <code>owl:DataProperty</code> when
+writing SSSOM/RDF.</p>
 <h3 id="representation-of-a-mappingset-object_1">Representation of a <code>MappingSet</code> object</h3>
 <p>Implementations MAY accept a <code>MappingSet</code> object represented as a blank node,
 with the <code>mapping_set_id</code> slot being represented as any other slot.</p>

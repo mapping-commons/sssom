@@ -538,6 +538,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#making-a-set-compliant-to-a-previous-version-of-this-specification" class="md-nav__link">
+    Making a set compliant to a previous version of this specification
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1372,6 +1379,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#making-a-set-compliant-to-a-previous-version-of-this-specification" class="md-nav__link">
+    Making a set compliant to a previous version of this specification
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1703,6 +1717,26 @@ cardinality they use.</p>
 <li>The type of the <code>see_also</code> slot has been changed to <code>sssom:NonRelativeURI</code>. When parsing a SSSOM 1.0 set, implementations SHOULD accept arbitrary string values in that slot.</li>
 <li>All slots that were typed as <code>xsd:anyURI</code> have been re-typed as <code>sssom:NonRelativeURI</code>. When parsing a SSSOM 1.0 set, implementations SHOULD accept relative URI values in those slots.</li>
 <li>The <code>curation_rule</code> and <code>curation_rule_text</code> slots which previously only existed on the <code>Mapping</code> class, have been added to the <code>MappingSet</code> class. Both slots have now been typed <a href="#propagation-of-mapping-set-slots">propagatable</a>.</li>
+<li>The following values have been added to the allowed values for the <code>mapping_justification</code> slot:<ul>
+<li><code>semapv:MachineLearningBasedMatching</code>,</li>
+<li><code>semapv:EmbeddingBasedMatching</code>,</li>
+<li><code>semapv:TransformerBasedMatching</code>,</li>
+<li><code>semapv:GraphRepresentationLearningBasedMatching</code>,</li>
+<li><code>semapv:LLMBasedMatching</code>,</li>
+<li><code>semapv:AgentBasedMatching</code>,</li>
+<li><code>semapv:BoundedPathMatching</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="making-a-set-compliant-to-a-previous-version-of-this-specification">Making a set compliant to a previous version of this specification</h3>
+<p>SSSOM implementations MAY support transforming a mapping set compliant with the latest version of this specification into a mapping set compliant with a previous version. This is hereafter referred to as <em>downgrading</em> a set, and may be useful for example if a set is to be used with a downstream application that does not support the latest version of the specification.</p>
+<p>When supported, downgrading SHOULD only ever be performed at the explicit request of the user, as it is a lossy operation.</p>
+<p>An implementation SHOULD NOT allow to downgrade a set to any version prior to version 1.0.</p>
+<p>To downgrade a set to version 1.X of the specification, an implementation:</p>
+<ul>
+<li>MUST remove any slot (both from the mapping set and from the individual mapping records) introduced in any version after 1.X, as indicated by the <code>added_in</code> annotations in the normative LinkML schema;</li>
+<li>MUST remove any <code>entity_type_enum</code>, <code>mapping_cardinality_enum</code>, and <code>predicate_modifier_enum</code> value introduced in any version after 1.X, as indicated by the <code>added_in</code> annotations in the normative LinkML schema;</li>
+<li>MUST replace any value from the <code>mapping_justification</code> slot introduced in any version after 1.X, as indicated in the <a href="#model-changes-across-versions">“Model changes across versions” section</a>, by the value <code>semapv:UnspecifiedMatching</code>.</li>
 </ul>
 
 
