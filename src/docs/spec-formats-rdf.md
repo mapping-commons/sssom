@@ -351,6 +351,13 @@ as an alternative to
 ?mapping sssom:predicate_modifier sssom:NegatedPredicate .
 ```
 
+Implementations MAY accept `owl:DataProperty`
+(`http://www.w3.org/2002/07/owl#DataProperty`), as used by sets produced under
+SSSOM 1.0, as an alternative to `owl:DatatypeProperty` for the
+`owl data property` value of the `EntityTypeEnum` enumeration. Implementations,
+including those that target SSSOM 1.0, MUST NOT use `owl:DataProperty` when
+writing SSSOM/RDF.
+
 ### Representation of a `MappingSet` object
 
 Implementations MAY accept a `MappingSet` object represented as a blank node,
