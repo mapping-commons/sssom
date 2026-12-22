@@ -1058,6 +1058,8 @@ slots:
     examples:
       - value: semapv:Stemming
       - value: semapv:StopWordRemoval
+    see_also:
+      - https://github.com/mapping-commons/sssom/blob/master/examples/schema/preprocessing.sssom.tsv
   object_preprocessing:
     description:
       Method of preprocessing applied to the fields of the object. If different
@@ -1072,6 +1074,8 @@ slots:
     examples:
       - value: semapv:Stemming
       - value: semapv:StopWordRemoval
+    see_also:
+      - https://github.com/mapping-commons/sssom/blob/master/examples/schema/preprocessing.sssom.tsv
   curation_rule:
     description:
       A curation rule is a (potentially) complex condition executed by an agent
