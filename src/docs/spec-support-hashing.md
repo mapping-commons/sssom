@@ -183,6 +183,7 @@ Hash value:
 **Source set:**
 
 ```
+#sssom_version: 1.1
 #curie_map:
 #  FBbt: http://purl.obolibrary.org/obo/FBbt_
 #  UBERON: http://purl.obolibrary.org/obo/UBERON_
