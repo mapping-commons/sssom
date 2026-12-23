@@ -587,13 +587,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#formatting-floating-point-values" class="md-nav__link">
-    Formatting floating-point values
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -1135,13 +1128,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#formatting-floating-point-values" class="md-nav__link">
-    Formatting floating-point values
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -1220,28 +1206,16 @@ S-expression as per
 <li>If the slot is defined as a multi-valued slot (and even if it has only
    one value in the mapping record to hash):<ol>
 <li>Append <code>(</code>.</li>
-<li>Sort the list of values in lexicographical order and iterate over the
-   sorted values. For each value <em>V</em>, append <code>N:V</code>, where <em>N</em> is the
-   length of <em>V</em>.</li>
+<li>Convert each value into a string <em>V</em> according to the table below.</li>
+<li>Sort the converted values in lexicographical order and iterate over
+   the sorted values. For each value <em>V</em>, append <code>N:V</code>, where <em>N</em> is
+   the count of characters in <em>V</em>.</li>
 <li>Append <code>)</code>.</li>
 </ol>
 </li>
-<li>If the slot is typed as a floating point number (e.g. <code>confidence</code>),
-   convert the value into a string <em>V</em> according to the rules set forth in
-   the section
-   <a href="#formatting-floating-point-values">Formatting floating-point values</a>.
-   Then append <code>N:V</code>, where <em>N</em> is the length of <em>V</em>.</li>
-<li>If the slot is typed as an enumeration (e.g. <code>subject_type</code>), append
-   <code>N:ENUMVALUE</code>, where <em>ENUMVALUE</em> is the allowed value in the enumeration
-   as specified in the LinkML model, and <em>N</em> is the length of <em>ENUMVALUE</em>
-   (e.g. <code>9:owl class</code> for a possible value for the <code>subject_type</code> slot).</li>
-<li>If the slot is typed as a date, append <code>10:YYYY-MM-DD</code>, where
-   <em>YYYY-MM-DD</em> is the representation of the value in ISO-8601 format.</li>
-<li>If the slot is typed as an entity reference, ensure the value is expanded
-   according to the mapping set’s prefix map and append <code>N:V</code>, where <em>V</em> is
-   the expanded reference and <em>N</em> is the length of the expanded reference.</li>
-<li>If the slot is of any other type, append <code>N:V</code>, where <em>V</em> is the string
-   value of the slot and <em>N</em> is the length of the string value.</li>
+<li>If the slot is not multi-valued, convert its value into a string <em>V</em>
+   according to the table below and append <code>N:V</code>, where <em>N</em> is the count
+   of characters in <em>V</em>.</li>
 <li>Append <code>)</code>.</li>
 </ol>
 </li>
@@ -1255,7 +1229,7 @@ S-expression as per
    extension and <em>N</em> is the length of the property.</li>
 <li>Use the table below to transform the extension value into a string
    <em>V</em> based on the declared type of the extension.</li>
-<li>Append <code>N:V)</code>, where <em>N</em> is the length of the string value <em>V</em>.</li>
+<li>Append <code>N:V)</code>, where <em>N</em> is the count of characters in <em>V</em>.</li>
 </ol>
 </li>
 <li>Append <code>))</code>.</li>
@@ -1263,50 +1237,62 @@ S-expression as per
 </li>
 <li>Append <code>))</code>.</li>
 </ol>
-<p>Converting extension values to string:</p>
+<p>Converting single slot values to strings:</p>
 <table>
 <thead>
 <tr>
-<th>Declared extension type</th>
+<th>Slot type or extension type hint</th>
 <th>Conversion to string</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>xsd:string</code></td>
-<td>No conversion needed, use the value directly</td>
+<td>No conversion needed, use the value directly.</td>
 </tr>
 <tr>
-<td><code>xsd:integer</code></td>
-<td>Base 10 representation of the integer value</td>
-</tr>
-<tr>
-<td><code>xsd:double</code></td>
-<td>Apply the rules from the section <a href="#formatting-floating-point-values">Formatting floating-point values</a></td>
-</tr>
-<tr>
-<td><code>xsd:boolean</code></td>
-<td><code>true</code> or <code>false</code></td>
-</tr>
-<tr>
-<td><code>xsd:date</code></td>
-<td>ISO-8601 representation: <code>YYYY-MM-DD</code></td>
-</tr>
-<tr>
-<td><code>xsd:dateTime</code></td>
-<td>ISO-8601 representation: <code>YYYY-MM-DDThh:mm:ssTZ</code> where <code>TZ</code> is the zone offset (e.g. <code>+01:00</code> or <code>-06:30</code>)</td>
-</tr>
-<tr>
-<td><code>xsd:anyURI</code></td>
-<td>No conversion needed, use the value directly</td>
+<td><code>sssom:EntityReference</code></td>
+<td>Expand the value according to the set’s prefix map.</td>
 </tr>
 <tr>
 <td><code>linkml:Uriorcurie</code></td>
-<td>Expand the value according to the set’s prefix map</td>
+<td>Expand the value according to the set’s prefix map.</td>
 </tr>
 <tr>
-<td>any other type</td>
-<td>unspecified</td>
+<td><code>xsd:date</code></td>
+<td>ISO-8601 representation: <code>YYYY-MM-DD</code>.</td>
+</tr>
+<tr>
+<td><code>xsd:dateTime</code></td>
+<td>ISO-8601 representation: <code>YYYY-MM-DDThh:mm:ssTZ</code> where <code>TZ</code> is the zone offset (e.g. <code>+01:00</code> or <code>-06:30</code>).</td>
+</tr>
+<tr>
+<td><code>xsd:integer</code></td>
+<td>Base 10 representation of the integer value.</td>
+</tr>
+<tr>
+<td><code>xsd:float</code></td>
+<td>Apply the rules for the <a href="../spec-formats-tsv/#formatting-floats">canonical SSSOM/TSV format</a>.</td>
+</tr>
+<tr>
+<td><code>xsd:double</code></td>
+<td>Apply the rules for the <a href="../spec-formats-tsv/#formatting-floats">canonical SSSOM/TSV format</a>.</td>
+</tr>
+<tr>
+<td><code>xsd:anyURI</code></td>
+<td>No conversion needed, use the value directly.</td>
+</tr>
+<tr>
+<td><code>xsd:boolean</code></td>
+<td><code>true</code> or <code>false</code>.</td>
+</tr>
+<tr>
+<td>Any SSSOM enumeration</td>
+<td>Use the text of the permissible value as defined by the LinkML schema.</td>
+</tr>
+<tr>
+<td>Any other type</td>
+<td>Unspecified.</td>
 </tr>
 </tbody>
 </table>
@@ -1319,56 +1305,6 @@ function as defined in <a href="https://www.rfc-editor.org/rfc/rfc9923.html">RFC
 <p>Encode the hash computed in step 2 into uppercase hexadecimal, also known as
 Base16 encoding as defined in
 <a href="https://datatracker.ietf.org/doc/html/rfc4648#section-8">RFC 4648</a>.</p>
-<p><a id="formatting-floats"></a></p>
-<h3 id="formatting-floating-point-values">Formatting floating-point values</h3>
-<p>Whenever a floating-point number needs to be appended to the canonical
-S-expression built in Step 2 above, the following specific rules apply:</p>
-<ol>
-<li>The non-fractional part MUST NOT be omitted, even it is zero. For example,
-   <code>0.7</code> MUST NOT be written as <code>.7</code>.</li>
-<li>The fractional part MUST be truncated to <em>up to</em> 3 digits <em>as needed</em>. If the
-   fractional part can be written in less than 3 digits, then it MUST NOT be
-   right-padded with zeros. For example, <code>0.7</code> MUST NOT be written as <code>0.700</code>.</li>
-<li>If the fractional part needs to be truncated, the value MUST be rounded to
-   the nearest value representable with 3 digits, rounding half away from zero.
-   This corresponds to the <em>roundTiesToAway</em> mode as defined by <a href="https://doi.org/10.1109/IEEESTD.2019.8766229">IEEE 754-2019
-   §4.3.1</a>.</li>
-</ol>
-<p>The following table gives some examples of rounding after truncation:</p>
-<table>
-<thead>
-<tr>
-<th>Original value</th>
-<th>Canonical representation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0.7832...</td>
-<td>0.783</td>
-</tr>
-<tr>
-<td>0.7835...</td>
-<td>0.784</td>
-</tr>
-<tr>
-<td>0.7836...</td>
-<td>0.784</td>
-</tr>
-<tr>
-<td>-0.7832...</td>
-<td>-0.783</td>
-</tr>
-<tr>
-<td>-0.7836...</td>
-<td>-0.784</td>
-</tr>
-<tr>
-<td>-0.7835...</td>
-<td>-0.784</td>
-</tr>
-</tbody>
-</table>
 <h2 id="example">Example</h2>
 <blockquote>
 <p>This section is not normative. It provides a step-by-step example of how to
@@ -1431,7 +1367,8 @@ KF_FOOD:F001    skos:exactMatch FOODON:00002473 semapv:ManualMappingCuration    
 <pre><code>97170EB542E9AE8F
 </code></pre>
 <p><strong>Source set:</strong></p>
-<pre><code>#curie_map:
+<pre><code>#sssom_version: 1.1
+#curie_map:
 #  FBbt: http://purl.obolibrary.org/obo/FBbt_
 #  UBERON: http://purl.obolibrary.org/obo/UBERON_
 #  semapv: https://w3id.org/semapv/vocab/

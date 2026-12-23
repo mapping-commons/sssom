@@ -493,8 +493,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#for-slots-typed-as-sssomentityreference" class="md-nav__link">
-    For slots typed as sssom:EntityReference
+  <a href="#for-slots-typed-as-linkmlstring" class="md-nav__link">
+    For slots typed as linkml:string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-slots-typed-as-sssomentityreference-or-linkmluriorcurie" class="md-nav__link">
+    For slots typed as sssom:EntityReference or linkml:Uriorcurie
   </a>
   
 </li>
@@ -1252,8 +1259,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#for-slots-typed-as-sssomentityreference" class="md-nav__link">
-    For slots typed as sssom:EntityReference
+  <a href="#for-slots-typed-as-linkmlstring" class="md-nav__link">
+    For slots typed as linkml:string
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-slots-typed-as-sssomentityreference-or-linkmluriorcurie" class="md-nav__link">
+    For slots typed as sssom:EntityReference or linkml:Uriorcurie
   </a>
   
 </li>
@@ -1484,7 +1498,10 @@ implementations (or their users) to decide which form to use.</p>
 <h3 id="representation-of-slot-values">Representation of slot values</h3>
 <p>The following rules determine how the value of a slot is represented as the
 object of a RDF triple.</p>
-<h4 id="for-slots-typed-as-sssomentityreference">For slots typed as <code>sssom:EntityReference</code></h4>
+<h4 id="for-slots-typed-as-linkmlstring">For slots typed as <code>linkml:string</code></h4>
+<p>(e.g. <code>subject_label</code>, <code>comment</code>…)</p>
+<p>The value MUST be represented as a <code>xsd:string</code> literal.</p>
+<h4 id="for-slots-typed-as-sssomentityreference-or-linkmluriorcurie">For slots typed as <code>sssom:EntityReference</code> or <code>linkml:Uriorcurie</code></h4>
 <p>(e.g. <code>subject_id</code>, <code>mapping_justification</code>, <code>subject_source</code>…)</p>
 <p>The value MUST be represented as a named RDF resource (IRI).</p>
 <h4 id="for-slots-typed-as-sssomnonrelativeuri">For slots typed as <code>sssom:NonRelativeURI</code></h4>
@@ -1773,6 +1790,7 @@ KF_FOOD:F002    gala    skos:exactMatch FOODON:00003348 Gala apple (whole)  sema
   dcterms:description &quot;Manually curated alignment of KEWL FOODIE INC internal food and nutrition database with Food Ontology (FOODON). Intended to be used for ontological analysis and grouping of KEWL FOODIE INC related data.&quot;;
   dcterms:license &lt;https://creativecommons.org/licenses/by/4.0/&gt;;
   sssom:extension_definitions [
+      a sssom:ExtensionDefinition;
       sssom:property EXT:isFooable;
       sssom:slot_name &quot;ext_fooable&quot;;
       sssom:type_hint xsd:boolean

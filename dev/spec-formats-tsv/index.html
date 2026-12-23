@@ -609,6 +609,19 @@
     General rules
   </a>
   
+    <nav class="md-nav" aria-label="General rules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formatting-floating-point-values" class="md-nav__link">
+    Formatting floating point values
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1400,6 +1413,19 @@
     General rules
   </a>
   
+    <nav class="md-nav" aria-label="General rules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formatting-floating-point-values" class="md-nav__link">
+    Formatting floating point values
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1563,7 +1589,7 @@
 </tr>
 <tr>
 <td>Logical</td>
-<td>semapv:LogicalMatching</td>
+<td>semapv:LogicalReasoning</td>
 </tr>
 <tr>
 <td>HumanCurated</td>
@@ -1636,11 +1662,61 @@
 <li>MUST use line breaks made of only the U+000A character (no U+000D, and no U+000D + U+000A sequences);</li>
 <li>MUST condense the slots whenever possible, as described in the <a href="#condensation">Condensation</a> section.</li>
 </ul>
+<h4 id="formatting-floating-point-values">Formatting floating point values</h4>
+<p><a id="formatting-floats"></a></p>
+<p>The following rules apply whenever a floating point value needs to be written:</p>
+<ol>
+<li>The non-fractional part MUST NOT be omitted, even if it is zero. For example,
+   <code>0.7</code> MUST NOT be written as <code>.7</code>.</li>
+<li>The fractional part MUST be truncated to <em>up to</em> 3 digits <em>as needed</em>. If the
+   fractional part can be written in less than 3 digits, then it MUST NOT be
+   right-padded with zeros. For example, <code>0.7</code> MUST NOT be written as <code>0.700</code>.</li>
+<li>If the fractional part needs to be truncated, the value MUST be rounded to
+   the nearest value representable with 3 digits, rounding half away from zero.
+   This corresponds to the <em>roundTiesToAway</em> mode as defined by <a href="https://doi.org/10.1109/IEEESTD.2019.8766229">IEEE 754-2019
+   §4.3.1</a>.</li>
+</ol>
+<p>The following table gives some examples of rounding after truncation:</p>
+<table>
+<thead>
+<tr>
+<th>Original value</th>
+<th>Canonical representation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.7832...</td>
+<td>0.783</td>
+</tr>
+<tr>
+<td>0.7835...</td>
+<td>0.784</td>
+</tr>
+<tr>
+<td>0.7836...</td>
+<td>0.784</td>
+</tr>
+<tr>
+<td>-0.7832...</td>
+<td>-0.783</td>
+</tr>
+<tr>
+<td>-0.7836...</td>
+<td>-0.784</td>
+</tr>
+<tr>
+<td>-0.7835...</td>
+<td>-0.784</td>
+</tr>
+</tbody>
+</table>
 <h3 id="rules-for-the-metadata-block">Rules for the metadata block</h3>
 <p>When writing the metadata block, a canonical SSSOM/TSV writer:</p>
 <ul>
 <li>MUST embed the metadata block in the same file as the TSV section (no external metadata);</li>
 <li>MUST NOT insert additional space characters between the initial <code>#</code> character and the YAML content;</li>
+<li>MUST use exactly two space characters (U+0020) for each level of YAML indentation;</li>
 <li>MUST serialise multi-valued slots as YAML “block sequences” (<a href="https://yaml.org/spec/1.2.2/#821-block-sequences">YAML Specification §8.2.1</a>) – even when the list of values contains only one item;</li>
 <li>MUST serialise scalar values in YAML “plain style” (<a href="https://yaml.org/spec/1.2.2/#733-plain-style">YAML Specification §7.3.3</a>) whenever possible, otherwise in “double-quoted style” (<a href="https://yaml.org/spec/1.2.2/#731-double-quoted-style">YAML Specification §7.3.1</a>);</li>
 <li>MUST serialise the slots in the order they appear in the <a href="../MappingSet/#slots">“Slots” table</a>, in the documentation for the <code>MappingSet</code> class;</li>
@@ -1659,7 +1735,6 @@
 <p>When writing the mappings block, a canonical SSSOM/TSV writer:</p>
 <ul>
 <li>MUST quote values only when needed, as per the rules in the <a href="#quoting">Quoting</a> section;</li>
-<li>MUST serialise floating point values with up to three digits as needed after the decimal point, rounding the last digit to the nearest neighbour (rounding up if both neighbours are equidistant);</li>
 <li>MUST write the columns in the order the slots appear in the <a href="../Mapping/#slots">“Slots” table</a>, in the documentation for the <code>Mapping</code> class;</li>
 <li>MUST sort the mappings in lexicographical order on all their slots, in the order the slots appear in the <a href="../Mapping/#slots">“Slots” table</a>.</li>
 </ul>
