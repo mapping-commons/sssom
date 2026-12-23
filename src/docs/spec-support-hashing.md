@@ -50,27 +50,15 @@ The S-expression MUST be assembled as follows:
     3. If the slot is defined as a multi-valued slot (and even if it has only
        one value in the mapping record to hash):
         1. Append `(`.
-        2. Sort the list of values in lexicographical order and iterate over the
-           sorted values. For each value _V_, append `N:V`, where _N_ is the
-           length of _V_.
-        3. Append `)`.
-    4. If the slot is typed as a floating point number (e.g. `confidence`),
-       convert the value into a string _V_ according to the rules set forth in
-       the section
-       [Formatting floating-point values](#formatting-floating-point-values).
-       Then append `N:V`, where _N_ is the length of _V_.
-    5. If the slot is typed as an enumeration (e.g. `subject_type`), append
-       `N:ENUMVALUE`, where _ENUMVALUE_ is the allowed value in the enumeration
-       as specified in the LinkML model, and _N_ is the length of _ENUMVALUE_
-       (e.g. `9:owl class` for a possible value for the `subject_type` slot).
-    6. If the slot is typed as a date, append `10:YYYY-MM-DD`, where
-       _YYYY-MM-DD_ is the representation of the value in ISO-8601 format.
-    7. If the slot is typed as an entity reference, ensure the value is expanded
-       according to the mapping set’s prefix map and append `N:V`, where _V_ is
-       the expanded reference and _N_ is the length of the expanded reference.
-    8. If the slot is of any other type, append `N:V`, where _V_ is the string
-       value of the slot and _N_ is the length of the string value.
-    9. Append `)`.
+        2. Convert each value into a string _V_ according to the table below.
+        3. Sort the converted values in lexicographical order and iterate over
+           the sorted values. For each value _V_, append `N:V`, where _N_ is
+           the count of characters in _V_.
+        4. Append `)`.
+    4. If the slot is not multi-valued, convert its value into a string _V_
+       according to the table below and append `N:V`, where _N_ is the count
+       of characters in _V_.
+    5. Append `)`.
 3.  If the implementation support
     [extension slots](spec-model.md#non-standard-slots) and the mapping record
     does have such slots:
@@ -81,23 +69,26 @@ The S-expression MUST be assembled as follows:
            extension and _N_ is the length of the property.
         2. Use the table below to transform the extension value into a string
            _V_ based on the declared type of the extension.
-        3. Append `N:V)`, where _N_ is the length of the string value _V_.
+        3. Append `N:V)`, where _N_ is the count of characters in _V_.
     4. Append `))`.
 4.  Append `))`.
 
-Converting extension values to string:
+Converting single slot values to strings:
 
-| Declared extension type | Conversion to string                                                                                       |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `xsd:string`            | No conversion needed, use the value directly                                                               |
-| `xsd:integer`           | Base 10 representation of the integer value                                                                |
-| `xsd:double`            | Apply the rules from the section [Formatting floating-point values](#formatting-floating-point-values)     |
-| `xsd:boolean`           | `true` or `false`                                                                                          |
-| `xsd:date`              | ISO-8601 representation: `YYYY-MM-DD`                                                                      |
-| `xsd:dateTime`          | ISO-8601 representation: `YYYY-MM-DDThh:mm:ssTZ` where `TZ` is the zone offset (e.g. `+01:00` or `-06:30`) |
-| `xsd:anyURI`            | No conversion needed, use the value directly                                                               |
-| `linkml:Uriorcurie`     | Expand the value according to the set’s prefix map                                                         |
-| any other type          | unspecified                                                                                                |
+| Slot type or extension type hint | Conversion to string                                                                                        |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `xsd:string`                     | No conversion needed, use the value directly.                                                               |
+| `sssom:EntityReference`          | Expand the value according to the set’s prefix map.                                                         |
+| `linkml:Uriorcurie`              | Expand the value according to the set’s prefix map.                                                         |
+| `xsd:date`                       | ISO-8601 representation: `YYYY-MM-DD`.                                                                      |
+| `xsd:dateTime`                   | ISO-8601 representation: `YYYY-MM-DDThh:mm:ssTZ` where `TZ` is the zone offset (e.g. `+01:00` or `-06:30`). |
+| `xsd:integer`                    | Base 10 representation of the integer value.                                                                |
+| `xsd:float`                      | Apply the rules for the [canonical SSSOM/TSV format](spec-formats-tsv.md#formatting-floats).                |
+| `xsd:double`                     | Apply the rules for the [canonical SSSOM/TSV format](spec-formats-tsv.md#formatting-floats).                |
+| `xsd:anyURI`                     | No conversion needed, use the value directly.                                                               |
+| `xsd:boolean`                    | `true` or `false`.                                                                                          |
+| Any SSSOM enumeration            | Use the text of the permissible value as defined by the LinkML schema.                                      |
+| Any other type                   | Unspecified.                                                                                                |
 
 ### Step 2: Compute the FNV64 hash of the S-expression
 
@@ -111,34 +102,6 @@ function as defined in [RFC 9923](https://www.rfc-editor.org/rfc/rfc9923.html).
 Encode the hash computed in step 2 into uppercase hexadecimal, also known as
 Base16 encoding as defined in
 [RFC 4648](https://datatracker.ietf.org/doc/html/rfc4648#section-8).
-
-<a id="formatting-floats"></a>
-
-### Formatting floating-point values
-
-Whenever a floating-point number needs to be appended to the canonical
-S-expression built in Step 2 above, the following specific rules apply:
-
-1. The non-fractional part MUST NOT be omitted, even it is zero. For example,
-   `0.7` MUST NOT be written as `.7`.
-2. The fractional part MUST be truncated to _up to_ 3 digits _as needed_. If the
-   fractional part can be written in less than 3 digits, then it MUST NOT be
-   right-padded with zeros. For example, `0.7` MUST NOT be written as `0.700`.
-3. If the fractional part needs to be truncated, the value MUST be rounded to
-   the nearest value representable with 3 digits, rounding half away from zero.
-   This corresponds to the _roundTiesToAway_ mode as defined by [IEEE 754-2019
-   §4.3.1](https://doi.org/10.1109/IEEESTD.2019.8766229).
-
-The following table gives some examples of rounding after truncation:
-
-| Original value | Canonical representation |
-| -------------- | ------------------------ |
-| 0.7832...      | 0.783                    |
-| 0.7835...      | 0.784                    |
-| 0.7836...      | 0.784                    |
-| -0.7832...     | -0.783                   |
-| -0.7836...     | -0.784                   |
-| -0.7835...     | -0.784                   |
 
 ## Example
 
@@ -220,6 +183,7 @@ Hash value:
 **Source set:**
 
 ```
+#sssom_version: 1.1
 #curie_map:
 #  FBbt: http://purl.obolibrary.org/obo/FBbt_
 #  UBERON: http://purl.obolibrary.org/obo/UBERON_

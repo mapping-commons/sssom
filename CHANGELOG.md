@@ -24,6 +24,7 @@
 - Add `derived_from` slot ([issue](https://github.com/mapping-commons/sssom/issues/537)).
 - Clarify that 1:n and n:1 mapping records are always to be interpreted as independent records ([issue](https://github.com/mapping-commons/sssom/issues/540)).
 - Fix the RDF binding of the `owl data property` value of the `EntityType` enumeration: SSSOM/RDF now uses `owl:DatatypeProperty` instead of the non-existent `owl:DataProperty`. Values in SSSOM/TSV and SSSOM/JSON are unchanged ([issue](https://github.com/mapping-commons/sssom/issues/599)).
+- Miscellaneous clarifications to the specification ([issue](https://github.com/mapping-commons/sssom/issues/601)).
 
 ## SSSOM version 1.0.0
 
