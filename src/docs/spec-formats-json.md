@@ -1,58 +1,46 @@
 <!--
-Open questions for review (first draft for https://github.com/mapping-commons/sssom/issues/321).
+Open questions for review (second draft for https://github.com/mapping-commons/sssom/issues/321).
 
-This page builds on the draft in commit 3800c84b (branch json-serialisation, April 2026).
-Where the issue thread and that draft did not settle a choice, the page picks the option
-closest to what sssom-py does today and to SSSOM/TSV. Each choice below needs a decision.
+This draft follows one principle: SSSOM/JSON is the JSON form that LinkML defines for the
+MappingSet class, so that an implementation can read and write it with LinkML's own JSON
+loader, JSON dumper, and generated JSON Schema, plus the short list of rules given in the
+"Rules beyond the LinkML JSON form" section. The questions of the first draft that could be
+settled by checking what LinkML (1.12.1) does are settled in the text. These remain open:
 
-1. curie_map form. The page makes the plain `{"prefix_name": "prefix_url"}` object the
-   normative form, as in the SSSOM/TSV metadata block, and accepts the verbose
-   `{"FOODON": {"prefix_name": ..., "prefix_url": ...}}` form only for compatibility. The
-   April draft had it the other way round. Both forms pass the generated JSON Schema.
-2. extension_definitions form. The page uses a JSON array of definitions, as in SSSOM/TSV,
-   in sssom-py output, and in the generated JSON Schema (which rejects an object). The April
-   draft used an object keyed by slot_name.
-3. CURIEs and IRIs. The page allows both in EntityReference slots (as the April draft did,
-   and as said in the thread) and reads a value as a CURIE when its prefix is declared.
-   Downside: a CURIE with an undeclared prefix that happens to be a valid IRI scheme
-   (`ORCID:0000-0002-...`) cannot be detected, it reads as an IRI. Alternative: require
-   CURIEs, as SSSOM/TSV does.
-4. JSON-LD. The page keeps one format: plain JSON, with an optional root `@context` that
-   makes the file a JSON-LD document, and no other JSON-LD features. Alternatives: a separate
-   SSSOM/JSON-LD page (suggested in the thread), or no JSON-LD at all. The context URL is
-   also open: https://w3id.org/sssom/sssom.context.jsonld and
-   https://w3id.org/sssom/sssom_schema.context.jsonld both end in a 404 today.
-5. `.sssom.jsonld` extension for files with a `@context` (kept from the April draft).
-   sssom-py writes `.json` files that always contain a `@context`.
-6. Prefixes in `@context` only (what sssom-py writes today, it writes no curie_map). The page
-   allows readers to fall back on them (MAY) when there is no curie_map. Should that be
-   SHOULD for SSSOM 1.1, so that existing sssom-py output stays readable?
-7. Canonical form: emits `"@type": "MappingSet"` first (as sssom-py does) and never emits
-   `@context`. The April draft allowed `@context` as the second key.
-8. Canonical form: `mappings` is the last key of the root object, although it is the third
-   slot in the MappingSet Slots table.
-9. Canonical form: floats have one to three decimals (`1.0`, not `1`), unlike SSSOM/TSV
-   (`1`). This matches sssom-py.
-10. Canonical form: extension definitions sorted on `property`, as in canonical SSSOM/TSV.
-    The April draft sorted them on slot_name.
-11. Dates: `YYYY-MM-DD` only, no time zone (JSON Schema `format: date`). The April draft
-    allowed an optional time zone offset.
-12. `null`: writers MUST NOT write it, readers MUST treat it as absent. The generated JSON
-    Schema allows `null` on every slot.
+1. Identifiers: the page allows CURIEs and IRIs, as the LinkML `uriorcurie` type does, and
+   tells them apart with the rule LinkML itself uses (a value containing `://` is an IRI,
+   anything else is a CURIE). Alternative: CURIEs only, as in SSSOM/TSV. Then every JSON
+   string value would be identical to the TSV cell, and converting to TSV could never fail.
+2. Extension slot values: typed JSON values derived from the type_hint (`true`, `1`, `0.5`),
+   or always JSON strings, as in SSSOM/TSV? Strings would need no type_hint to read or write.
+3. Adding `extra_slots` to the `mapping set` and `mapping` classes would make the generated
+   JSON Schema accept extension slots (checked on a copy of the schema). linkml-runtime's
+   Python classes and json_loader still reject unknown keys, so readers would still have to
+   set extension slots aside before loading. Worth a schema change, in a separate PR?
+4. The JSON-LD context URL: https://w3id.org/sssom/sssom.context.jsonld and
+   https://w3id.org/sssom/sssom_schema.context.jsonld both end in a 404 today. Which one do we
+   publish? And do we keep recommending `.sssom.jsonld` for files with a `@context`?
+5. The canonical form writes no `@type` key, so that a canonical file (without extension
+   slots) validates against the generated JSON Schema as it is. LinkML's json_dumper and
+   sssom-py write `"@type": "MappingSet"` by default. The first draft required `@type` first.
 -->
 
 # The SSSOM/JSON serialisation format
 
 This section defines how to represent a SSSOM mapping set as a [JSON](https://datatracker.ietf.org/doc/html/rfc8259) document.
 
-SSSOM/JSON is a plain JSON format. It is a direct serialisation of the [`MappingSet` class](MappingSet.md), designed to be isomorphic to the [SSSOM/TSV](spec-formats-tsv.md) format: a set can be converted from one format to the other and back without any loss of information (see [Correspondence with SSSOM/TSV](#correspondence-with-sssomtsv)). A SSSOM/JSON file MAY also be a [JSON-LD](https://www.w3.org/TR/json-ld11/) document, under the restrictions given in the [JSON-LD](#json-ld) section, but SSSOM/JSON readers never need a JSON-LD processor.
+SSSOM/JSON is a plain JSON format. It is the JSON form of the [`MappingSet` class](MappingSet.md) as defined by [LinkML](https://linkml.io/linkml/), the language in which the [SSSOM model](spec-model.md) is written. In other words, a SSSOM/JSON file is what a LinkML JSON serialiser writes for a `MappingSet` object, and what a LinkML JSON parser and the [JSON Schema](#json-schema) generated from the model accept, with a small number of additional rules that are summarised in the [Rules beyond the LinkML JSON form](#rules-beyond-the-linkml-json-form) section.
+
+SSSOM/JSON is designed to be isomorphic to the [SSSOM/TSV](spec-formats-tsv.md) format: a set can be converted from one format to the other and back without any loss of information, provided that every identifier written as a full-length IRI can be contracted into a CURIE (see [Correspondence with SSSOM/TSV](#correspondence-with-sssomtsv)).
+
+A SSSOM/JSON file MAY also be a [JSON-LD](https://www.w3.org/TR/json-ld11/) document, under the restrictions given in the [JSON-LD](#json-ld) section, but SSSOM/JSON readers never need a JSON-LD processor.
 
 The RECOMMENDED filename extension for a SSSOM/JSON file is `.sssom.json`, but SSSOM/JSON parsers MUST accept SSSOM/JSON files regardless of their extension.
 
 
 ## Structure
 
-A SSSOM/JSON file contains one, and only one, mapping set object. It is serialised as a single JSON object (the _root object_), the keys of which are the names of the slots of the [`MappingSet` class](MappingSet.md), with the exception of the special `@type` and `@context` keys described in the [Type discriminator](#type-discriminator) and [JSON-LD](#json-ld) sections below.
+A SSSOM/JSON file contains one, and only one, mapping set object. It is serialised as a single JSON object (the _root object_), the keys of which are the names of the slots of the [`MappingSet` class](MappingSet.md), with the exception of the special `@type` and `@context` keys described in the [Type designator](#type-designator) and [JSON-LD](#json-ld) sections below, and of [extension slots](#non-standard-slots).
 
 The individual mappings are serialised in the `mappings` slot of the root object, as described in the [Representation of `Mapping` objects](#representation-of-mapping-objects) section.
 
@@ -80,7 +68,11 @@ Each slot of a SSSOM object (a `MappingSet`, a `Mapping`, etc.) MUST be serialis
 
 A slot that has no value MUST be omitted. SSSOM/JSON writers MUST NOT serialise a slot whose value is `null`, an empty string, an empty array, or an empty object.
 
-SSSOM/JSON parsers MUST treat a key whose value is `null` as if the key were absent.
+SSSOM/JSON parsers MUST treat a key whose value is `null`, an empty string, an empty array, or an empty object as if the key were absent.
+
+> Non-normative note:
+>
+> This is how LinkML handles `null`, empty arrays, and empty objects. LinkML keeps empty strings as values, but SSSOM does not, since an empty string cannot be told apart from an absent value in [SSSOM/TSV](spec-formats-tsv.md).
 
 ### Representation of slot values
 
@@ -96,7 +88,7 @@ The value MUST be represented as a JSON string containing either a CURIE or a fu
 
 (e.g. `mapping_set_id`, `license`, `mapping_provider`, `issue_tracker`…)
 
-The value MUST be represented as a JSON string containing an absolute URI. Relative URI references MUST NOT be used. CURIEs MUST NOT be used.
+The value MUST be represented as a JSON string containing an absolute URI. Relative URI references MUST NOT be used. The value is always read as a URI and is never expanded as a CURIE, even when it starts with a prefix name declared in the `curie_map`.
 
 #### For slots typed as `linkml:string`
 
@@ -108,13 +100,13 @@ The value MUST be represented as a JSON string.
 
 (e.g. `mapping_date`, `publication_date`, `review_date`)
 
-The value MUST be represented as a JSON string of the form `YYYY-MM-DD` (an ISO 8601 calendar date, which is also the `full-date` production of [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6)).
+The value MUST be represented as a JSON string of the form `YYYY-MM-DD` (an ISO 8601 calendar date, which is also the `full-date` production of [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6)), with no time and no time zone.
 
 #### For slots typed as `linkml:double`
 
 (e.g. `confidence`, `similarity_score`, `mapping_set_confidence`)
 
-The value MUST be represented as a JSON number. It MUST NOT be represented as a JSON string (e.g. `"0.95"`).
+The value MUST be represented as a JSON number. It MUST NOT be represented as a JSON string (e.g. `"0.95"`). A number without a fractional part (e.g. `1`) is a valid value.
 
 > Non-normative note:
 >
@@ -136,7 +128,7 @@ This applies even when the value looks like a number. For example, a `sssom_vers
 "sssom_version": "1.1"
 ```
 
-The fact that some permissible values have an associated `meaning` property in the data model (which causes them to be serialised as IRIs in [SSSOM/RDF](spec-formats-rdf.md)) does not affect their serialisation in SSSOM/JSON: enumeration values are always represented as their textual value.
+The fact that some permissible values have an associated `meaning` property in the data model (which causes them to be serialised as IRIs in [SSSOM/RDF](spec-formats-rdf.md)) does not affect their serialisation in SSSOM/JSON: enumeration values are always represented as their textual value. This is how LinkML serialises enumeration values in JSON.
 
 #### For slots whose value is itself a SSSOM object
 
@@ -151,7 +143,7 @@ The value MUST be represented as described in the [Representation of nested SSSO
 
 A multi-valued slot MUST be serialised as a JSON array, the items of which are individual values represented according to the rules above.
 
-A multi-valued slot that contains a single value MUST nevertheless be serialised as a one-element array. Contrary to the [SSSOM/TSV](spec-formats-tsv.md#multi-valued-slots-with-a-single-value) format, the SSSOM/JSON format does not permit the scalar shortcut for multi-valued slots with a single value.
+A multi-valued slot that contains a single value MUST nevertheless be serialised as a one-element array. Contrary to the [SSSOM/TSV](spec-formats-tsv.md#multi-valued-slots-with-a-single-value) format, the SSSOM/JSON format does not permit the scalar shortcut for multi-valued slots with a single value (but see [Multi-valued slots serialised as scalars](#multi-valued-slots-serialised-as-scalars)).
 
 > Example:
 >
@@ -174,7 +166,7 @@ Values in a multi-valued slot are serialised as they are, without the escaping o
 
 The `mappings` slot of a `MappingSet` MUST be serialised as a JSON array. Each item in that array MUST be a JSON object representing a single `Mapping`, with its slots serialised according to the [general rules](#sssom-slots) above.
 
-A `Mapping` object MUST only contain slots of the [`Mapping` class](Mapping.md), extension slots (see [Non-standard slots](#non-standard-slots)), and optionally a `@type` key (see [Type discriminator](#type-discriminator)). It MUST NOT contain a `@context` key.
+A `Mapping` object MUST only contain slots of the [`Mapping` class](Mapping.md) and extension slots (see [Non-standard slots](#non-standard-slots)). It MUST NOT contain a `@context` key or a `@type` key.
 
 The order of mappings in the array is not significant: SSSOM/JSON parsers MUST NOT rely on the order of mappings to derive any meaning.
 
@@ -188,22 +180,51 @@ When checking whether a `Mapping` object without a `subject_id` (resp. `object_i
 
 ### Representation of the `curie_map` slot
 
-The `curie_map` slot of a `MappingSet` MUST be serialised as a JSON object whose keys are the prefix names and whose values are JSON strings containing the IRI prefixes that the prefix names expand to. This is the same structure as the `curie_map` in the [metadata block](spec-formats-tsv.md#metadata-block) of a SSSOM/TSV file.
+In the model, the `curie_map` slot is a multi-valued, inlined slot whose range is the [`Prefix`](Prefix.md) class, the key of which is `prefix_name`. LinkML serialises such a slot as a JSON object whose keys are the keys of the inlined objects. Because the `Prefix` class has only one slot besides its key (`prefix_url`), the [LinkML specification](https://linkml.io/linkml-model/latest/docs/specification/06mapping/) defines three equivalent forms for this object (its “collection forms”):
 
-> Example:
->
-> ```json
-> "curie_map": {
->   "FOODON": "http://purl.obolibrary.org/obo/FOODON_",
->   "KF_FOOD": "https://kewl-foodie.inc/food/"
-> }
-> ```
+* the _SimpleDict_ form, where each value is a JSON string containing the IRI prefix:
+
+  ```json
+  "curie_map": {
+    "FOODON": "http://purl.obolibrary.org/obo/FOODON_"
+  }
+  ```
+
+* the _CompactDict_ form, where each value is a JSON object with a `prefix_url` key:
+
+  ```json
+  "curie_map": {
+    "FOODON": {"prefix_url": "http://purl.obolibrary.org/obo/FOODON_"}
+  }
+  ```
+
+* the _ExpandedDict_ form, where each value is a JSON object that also repeats the key in a `prefix_name` key:
+
+  ```json
+  "curie_map": {
+    "FOODON": {"prefix_name": "FOODON", "prefix_url": "http://purl.obolibrary.org/obo/FOODON_"}
+  }
+  ```
+
+SSSOM/JSON writers SHOULD use the SimpleDict form, which is the form the LinkML specification derives for this slot and the form used for the `curie_map` in the [metadata block](spec-formats-tsv.md#metadata-block) of a SSSOM/TSV file. They MAY use one of the two other forms. A single `curie_map` MAY mix forms across entries, but writers SHOULD NOT do so.
+
+SSSOM/JSON parsers MUST accept all three forms. In the ExpandedDict form, parsers MUST reject the file if the value of a `prefix_name` key differs from the key of the entry.
+
+SSSOM/JSON writers MUST NOT serialise the `curie_map` slot as a JSON array.
 
 Prefix names are case-sensitive. A CURIE `ORCID:0000-0002-7356-1779` uses the `ORCID` prefix name, which is distinct from `orcid`.
+
+> Non-normative note:
+>
+> The LinkML JSON dumper of linkml-runtime (1.12.1) writes the ExpandedDict form. The LinkML JSON loader, and the JSON Schema generated from the model, accept all three forms.
 
 ### Representation of the `extension_definitions` slot
 
 The `extension_definitions` slot of a `MappingSet` MUST be serialised as a JSON array. Each item in that array MUST be a JSON object containing the slots of the corresponding [`ExtensionDefinition`](ExtensionDefinition.md) instance (`slot_name`, and optionally `property` and `type_hint`), with the rules and restrictions described in the [data model documentation](spec-model.md#non-standard-slots). This is the same structure as the `extension_definitions` in the [metadata block](spec-formats-tsv.md#metadata-block) of a SSSOM/TSV file.
+
+> Non-normative note:
+>
+> The `ExtensionDefinition` class has no key in the model, so LinkML only defines a list form for this slot. A JSON object keyed by `slot_name` is not valid.
 
 > Example:
 >
@@ -220,38 +241,36 @@ The `extension_definitions` slot of a `MappingSet` MUST be serialised as a JSON 
 
 ## Identifiers
 
-All identifiers in a SSSOM/JSON file, that is, all the values of slots typed as [EntityReference](EntityReference.md) and the `property` and `type_hint` values of extension definitions, MAY be serialised either as CURIEs or as full-length IRIs. SSSOM/JSON parsers MUST accept both forms.
+All identifiers in a SSSOM/JSON file, that is, all the values of slots typed as [EntityReference](EntityReference.md) and the `property` and `type_hint` values of extension definitions (all based on the LinkML type [`linkml:Uriorcurie`](https://w3id.org/linkml/Uriorcurie)), MAY be serialised either as CURIEs or as full-length IRIs. SSSOM/JSON parsers MUST accept both forms.
 
-As stated in the description of the model ([Identifiers section](spec-model.md#identifiers)), all prefix names used in CURIEs MUST be declared in the `curie_map` slot of the mapping set object, unless the prefix is a “built-in” prefix (in which case it MAY be omitted).
+SSSOM/JSON parsers MUST tell the two forms apart as follows:
 
-SSSOM/JSON parsers MUST interpret an identifier as follows:
+1. If the identifier contains the character sequence `://`, it is a full-length IRI. If it is not an absolute IRI as defined by [RFC 3987](https://datatracker.ietf.org/doc/html/rfc3987), parsers MUST reject the file.
+2. Otherwise, the identifier is a CURIE. As stated in the description of the model ([Identifiers section](spec-model.md#identifiers)), its prefix name MUST be declared in the `curie_map` slot of the mapping set object, unless it is a “built-in” prefix (in which case it MAY be omitted). SSSOM/JSON parsers MUST reject a file with undeclared, non-built-in prefix names.
 
-1. If the identifier contains a `:` character and the part before the first `:` is a prefix name declared in the `curie_map` or a built-in prefix name, the identifier is a CURIE and MUST be expanded using that declaration.
-2. Otherwise, the identifier is a full-length IRI. If it is not an absolute IRI as defined by [RFC 3987](https://datatracker.ietf.org/doc/html/rfc3987), parsers MUST reject the file.
-
-SSSOM/JSON writers MUST NOT declare in the `curie_map` a prefix name that is identical to the scheme of a full-length IRI used in the set (for example, a prefix name `http` or `urn`), since such IRIs would then be read as CURIEs.
+As a consequence, an IRI that does not contain `://` (for example `urn:uuid:6e8bc430-9c3a-11d9-9669-0800200c9a66` or `mailto:alice@example.org`) cannot be written as a full-length IRI: it MUST be written as a CURIE with a suitable prefix declaration (for example, a `uuid` prefix name declared as `urn:uuid:`), as it would have to be in SSSOM/TSV. Likewise, an identifier whose CURIE form would contain `://` after the prefix name MUST be written as a full-length IRI.
 
 A SSSOM/JSON writer SHOULD favour the CURIE form whenever a prefix is available in the `curie_map` of the set or among the built-in prefixes, in order to keep the file compact and to ease conversion to other SSSOM formats (notably [SSSOM/TSV](spec-formats-tsv.md), which mandates CURIEs).
 
 > Non-normative note:
 >
-> Under rule 2, a CURIE with an undeclared prefix name is rejected when the prefix name is not a valid IRI scheme. This is the case of `KF_FOOD:F001` (an IRI scheme cannot contain `_`). A CURIE such as `ORCID:0000-0002-7356-1779` with an undeclared `ORCID` prefix, however, is syntactically a valid IRI and cannot be told apart from one.
+> This is the rule that LinkML itself applies when it turns a `uriorcurie` value into an IRI. Under this rule, a CURIE with an undeclared prefix name is always detected, including a CURIE such as `ORCID:0000-0002-7356-1779` whose prefix name happens to be a valid IRI scheme.
 
 
-## Type discriminator
+## Type designator
 
-The root object MAY contain a `@type` key whose value MUST be the string `"MappingSet"`. The presence of this key allows generic JSON-aware tooling to identify the kind of object that the document represents, without relying on the file extension or on the structure of the document.
+The root object MAY contain a `@type` key whose value MUST be the string `"MappingSet"`. This is the type designator that the LinkML JSON dumper adds to the root object by default.
 
-SSSOM/JSON parsers MUST accept files with or without a `@type` key. If a `@type` key is present on the root object, parsers MUST reject the file if its value is anything other than `"MappingSet"`.
+SSSOM/JSON parsers MUST accept files with or without a `@type` key, and MUST ignore its value.
 
-Implementations MAY also write a `@type` key inside `Mapping` objects, with the value `"Mapping"`. SSSOM/JSON parsers MUST ignore such inner `@type` keys.
+SSSOM/JSON writers MUST NOT write a `@type` key anywhere else than in the root object.
 
 
 ## Non-standard slots
 
 If an implementation does not support [non-standard slots](spec-model.md#non-standard-slots), then:
 
-* a SSSOM/JSON reader MUST discard any unknown key in the root object (other than the special `@type` and `@context` keys), and any unknown key in any `Mapping` object (other than `@type`);
+* a SSSOM/JSON reader MUST discard any unknown key in the root object (other than the special `@type` and `@context` keys), and any unknown key in any `Mapping` object;
 * a SSSOM/JSON writer MUST NOT write any unknown key in the root object or in any `Mapping` object.
 
 ### Support for defined extensions
@@ -264,7 +283,7 @@ A SSSOM/JSON reader MUST, upon encountering a non-standard key in the root objec
 
 An extension slot MUST be serialised using its `slot_name` as the JSON key, in the root object (for an extension slot of the mapping set) or in a `Mapping` object (for an extension slot of a mapping). The value of the extension MUST be serialised according to the `type_hint` of the corresponding extension definition, after expansion of that `type_hint` into a full-length IRI:
 
-* if the `type_hint` is `https://w3id.org/linkml/Uriorcurie`, the value MUST be a JSON string containing either a CURIE (resolvable using the set’s `curie_map`) or a full-length IRI;
+* if the `type_hint` is `https://w3id.org/linkml/Uriorcurie`, the value MUST be a JSON string containing either a CURIE (resolvable using the set’s `curie_map`) or a full-length IRI, as described in the [Identifiers](#identifiers) section;
 * if the `type_hint` is `http://www.w3.org/2001/XMLSchema#boolean`, the value MUST be the JSON literal `true` or `false`;
 * if the `type_hint` is `http://www.w3.org/2001/XMLSchema#integer`, the value MUST be a JSON number with no fractional part and no exponent;
 * if the `type_hint` is `http://www.w3.org/2001/XMLSchema#double` or `http://www.w3.org/2001/XMLSchema#float`, the value MUST be a JSON number;
@@ -288,9 +307,9 @@ The general advice about [when to perform propagation and condensation](spec-mod
 
 ## JSON-LD
 
-A SSSOM/JSON file MAY contain a `@context` key in its root object, whose value is a [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) context, or the IRI of such a context, that maps SSSOM slot names to their RDF properties. A SSSOM/JSON file with such a key is also a JSON-LD document. When a SSSOM/JSON file contains a `@context` key, it is RECOMMENDED to use the filename extension `.sssom.jsonld` instead of `.sssom.json`.
+A SSSOM/JSON file MAY contain a `@context` key in its root object, whose value is a [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) context, or the IRI of such a context, that maps SSSOM slot names to their RDF properties. A SSSOM/JSON file with such a key is also a JSON-LD document. This is what the LinkML JSON dumper writes when it is given a context. When a SSSOM/JSON file contains a `@context` key, it is RECOMMENDED to use the filename extension `.sssom.jsonld` instead of `.sssom.json`.
 
-The `@context` key is the only JSON-LD feature that SSSOM/JSON permits, besides the `@type` key described in the [Type discriminator](#type-discriminator) section. In particular:
+The `@context` key is the only JSON-LD feature that SSSOM/JSON permits, besides the `@type` key described in the [Type designator](#type-designator) section. In particular:
 
 * a `@context` key MUST NOT appear anywhere else than in the root object (no embedded contexts in `Mapping` objects or elsewhere);
 * the context MUST NOT be used to rename slots: every key of the root object and of the `Mapping` objects MUST still be a slot name as defined in the [Representation of slots](#sssom-slots) section, whatever the context says;
@@ -302,7 +321,7 @@ A writer that includes a `@context` MUST still serialise the `curie_map` slot, a
 
 > Non-normative notes:
 >
-> 1. Turning a SSSOM/JSON file into RDF with a generic JSON-LD processor does _not_ produce the [SSSOM/RDF](spec-formats-rdf.md) graph of the same set. In the context currently generated from the LinkML model, `EntityReference` slots are not declared with `"@type": "@id"`, so CURIEs and IRIs become string literals instead of RDF resources, and enumeration values that have a `meaning` (e.g. `"owl class"`) become string literals instead of IRIs. Implementations that need a SSSOM/RDF graph should use a SSSOM-aware converter rather than a generic JSON-LD processor.
+> 1. Turning a SSSOM/JSON file into RDF with a generic JSON-LD processor does _not_ produce the [SSSOM/RDF](spec-formats-rdf.md) graph of the same set. In the context generated from the LinkML model (`gen-jsonld-context`), `EntityReference` slots are declared with `"@type": "rdfs:Resource"` rather than `"@type": "@id"`, so CURIEs and IRIs become typed literals instead of RDF resources; enumeration values that have a `meaning` (e.g. `"owl class"`) become string literals instead of IRIs; and the `curie_map` is turned into triples, which SSSOM/RDF forbids. Implementations that need a SSSOM/RDF graph should use a SSSOM-aware converter rather than a generic JSON-LD processor.
 > 2. Prefix declarations copied into a JSON-LD context are mostly inert. JSON-LD 1.1 only uses a term as a prefix for compact IRIs if its IRI ends with a gen-delim character such as `/` or `#`, or if it is declared with `"@prefix": true`. A declaration such as `"FOODON": "http://purl.obolibrary.org/obo/FOODON_"` is therefore not used by a JSON-LD processor to expand `FOODON:00002473`. This is why the `curie_map` slot, not the context, is the place where prefixes are declared.
 
 
@@ -310,11 +329,11 @@ A writer that includes a `@context` MUST still serialise the `curie_map` slot, a
 
 A SSSOM/JSON file and a SSSOM/TSV file represent the same mapping set when the following rules hold. Implementations converting from one format to the other MUST follow them.
 
-* The root object, without its `mappings`, `@type`, and `@context` keys, is the JSON form of the YAML [metadata block](spec-formats-tsv.md#metadata-block): same keys, same nesting, same values.
+* The root object, without its `mappings`, `@type`, and `@context` keys, is the JSON form of the YAML [metadata block](spec-formats-tsv.md#metadata-block): same keys, same nesting, same values (with the `curie_map` in the SimpleDict form).
 * Each object in the `mappings` array corresponds to one row of the [mappings block](spec-formats-tsv.md#mappings-block), and each key of that object to the column of the same name. A slot absent from the object corresponds to an empty cell.
 * A multi-valued slot serialised as a JSON array of _n_ items corresponds to a cell made of the _n_ values separated by `|` characters (with the escaping rules of [SSSOM/TSV](spec-formats-tsv.md#multi-valued-slots)).
 * A JSON number or a JSON boolean (for `linkml:double` slots and typed extension slots) corresponds to a cell containing the same value in lexical form. For example, `0.95` corresponds to the cell `0.95`, `1.0` to the cell `1` or `1.0`, and `true` to the cell `true`.
-* Identifiers serialised as full-length IRIs in SSSOM/JSON MUST be contracted into CURIEs when converting to SSSOM/TSV, which requires a suitable declaration in the `curie_map` (see the [Identifiers](spec-formats-tsv.md#identifiers) section of the SSSOM/TSV specification).
+* Identifiers serialised as full-length IRIs in SSSOM/JSON MUST be contracted into CURIEs when converting to SSSOM/TSV, which requires a suitable declaration in the `curie_map` (see the [Identifiers](spec-formats-tsv.md#identifiers) section of the SSSOM/TSV specification). A set that contains an IRI that cannot be contracted cannot be converted to SSSOM/TSV.
 
 
 ## Minimum requirements for readers and writers
@@ -327,30 +346,54 @@ A conforming SSSOM/JSON writer:
 2. uses the slot names of the data model as keys, and serialises the mappings of the set in the `mappings` array;
 3. serialises every slot value with the JSON type given in [Representation of slot values](#representation-of-slot-values), every multi-valued slot as an array, and every enumeration value as its textual value;
 4. never writes `null`, empty strings, empty arrays, or empty objects;
-5. declares in the `curie_map` every non-built-in prefix name used in the set, using the plain `{"prefix_name": "prefix_url"}` form, and serialises `extension_definitions` as an array;
-6. writes `@context` and `@type` only as allowed in the [JSON-LD](#json-ld) and [Type discriminator](#type-discriminator) sections, and no other JSON-LD keyword.
+5. declares in the `curie_map` every non-built-in prefix name used in CURIEs in the set, in one of the three dictionary forms (preferably the SimpleDict form), and serialises `extension_definitions` as an array;
+6. writes `@context` and `@type` only as allowed in the [JSON-LD](#json-ld) and [Type designator](#type-designator) sections, and no other JSON-LD keyword.
 
 A conforming SSSOM/JSON reader:
 
 1. accepts files with or without `@type` and `@context`, and does not use JSON-LD processing to interpret them;
-2. accepts identifiers as CURIEs or as full-length IRIs, expands CURIEs using the `curie_map` and the built-in prefixes, and rejects identifiers that are neither (see [Identifiers](#identifiers));
-3. treats `null` values as absent;
-4. handles non-standard slots as described in the [Non-standard slots](#non-standard-slots) section (at least by discarding them);
-5. if it supports propagation, propagates the condensed slots of the root object down to the mappings;
-6. accepts literal mappings without `subject_id` or `object_id` when the corresponding type, on the mapping or on the root object, is `rdfs literal`.
+2. accepts the `curie_map` in the SimpleDict, CompactDict, and ExpandedDict forms;
+3. accepts identifiers as CURIEs or as full-length IRIs, tells them apart as described in [Identifiers](#identifiers), expands CURIEs using the `curie_map` and the built-in prefixes, and rejects CURIEs with undeclared prefix names;
+4. treats `null` values, empty strings, empty arrays, and empty objects as absent;
+5. handles non-standard slots as described in the [Non-standard slots](#non-standard-slots) section (at least by discarding them);
+6. if it supports propagation, propagates the condensed slots of the root object down to the mappings;
+7. accepts literal mappings without `subject_id` or `object_id` when the corresponding type, on the mapping or on the root object, is `rdfs literal`.
 
 
 ## JSON Schema
 
 > This section is non-normative.
 
-A [JSON Schema](https://json-schema.org/) generated from the LinkML model is available in the repository (`project/jsonschema/sssom_schema.schema.json`). Its `MappingSet` definition (`#/$defs/MappingSet`) can be used to check the structure of a SSSOM/JSON file, with the following limits:
+A [JSON Schema](https://json-schema.org/) generated from the LinkML model with `gen-json-schema` is available in the repository (`project/jsonschema/sssom_schema.schema.json`). Its `MappingSet` definition (`#/$defs/MappingSet`) can be used to check the structure of a SSSOM/JSON file. The root of that schema is not tied to any class, so a validator must be pointed at `#/$defs/MappingSet` (or the schema must be generated with `--top-class "mapping set"`). Alternatively, `linkml validate -s sssom_schema.yaml -C "mapping set" FILE.json` validates against the same JSON Schema.
 
-* it does not allow the `@type` and `@context` keys, nor extension slots, so these must be removed from the file before validation;
-* it does not check that the prefix names used in CURIEs are declared;
-* it allows `null` values and the verbose form of the `curie_map` described in the [compatibility section](#verbose-form-of-the-curie_map-slot), which writers must not produce.
+The JSON Schema has the following limits:
+
+* it does not allow the `@type` and `@context` keys, so these must be removed from the file before validation (`linkml validate` accepts them);
+* it does not allow extension slots, so these must be removed from the file before validation;
+* it checks the rules on literal mappings only on the propagated form: a `Mapping` object without a `subject_id` is accepted only if the `Mapping` object itself has a `subject_type` of `rdfs literal`, so a set where `subject_type` is condensed on the root object must be propagated before validation;
+* it does not check that identifiers are valid CURIEs or IRIs, nor that the prefix names used in CURIEs are declared;
+* it allows `null` values and empty strings, which writers must not produce.
 
 This specification, not the JSON Schema, is the reference for the SSSOM/JSON format.
+
+
+## Rules beyond the LinkML JSON form
+
+> This section is non-normative. It summarises the rules of this specification that a LinkML JSON loader, a LinkML JSON dumper, and the generated JSON Schema do not cover, so that an implementation that relies on LinkML knows what it has to add.
+
+The following parts of SSSOM/JSON are handled by LinkML (checked with linkml and linkml-runtime 1.12.1): slot names as keys, the JSON types of slot values (strings, numbers, dates as `YYYY-MM-DD`, enumeration values as text), arrays for multi-valued slots (with the scalar form accepted on reading), the three dictionary forms of the `curie_map` (including the check of `prefix_name` against the key), `extension_definitions` as an array, `null` treated as absent, empty arrays and objects not written, the root `@type` key (written by the dumper, ignored by the loader), and a root `@context` (written by the dumper if given a context, ignored by the loader).
+
+The rest is SSSOM-specific:
+
+1. **Extension slots.** The `mapping set` and `mapping` classes are closed in the LinkML model, so the LinkML loader rejects unknown keys (linkml-runtime raises a `TypeError`) and the JSON Schema rejects them (`additionalProperties: false`). A reader has to set aside the non-standard keys before loading, match them against the `extension_definitions`, and convert their values according to the `type_hint`; a writer has to add them after dumping. See [Non-standard slots](#non-standard-slots).
+2. **CURIE expansion and contraction.** LinkML stores `uriorcurie` values as they are written and never uses the `curie_map` of the data: to LinkML, the `curie_map` is just another slot. When LinkML itself expands CURIEs (e.g. to produce RDF), it uses the prefixes of the schema, including the `obo_context` and `semweb_context` maps listed in the `default_curi_maps` of the SSSOM schema, and not those of the set. A reader has to build a prefix map from the `curie_map` and the built-in prefixes, check that every CURIE uses a declared prefix, and expand CURIEs where IRIs are needed; a writer that holds IRIs has to contract them. See [Identifiers](#identifiers).
+3. **Propagation and condensation.** These are SSSOM operations on top of the model. See [Propagation and condensation](#propagation-and-condensation). A consequence is that the literal mapping rules of the model, as compiled into the JSON Schema, only work on the propagated form (see [Literal mappings](#literal-mappings)).
+4. **Empty strings.** The LinkML dumper writes, and the loader keeps, an empty string value. SSSOM writers must not write one, and SSSOM readers treat one as absent. See [Empty values](#empty-values).
+5. **The form of the `curie_map` written.** The LinkML dumper writes the ExpandedDict form; SSSOM recommends the SimpleDict form, which is also the form required in the canonical format. A writer that wants the SimpleDict form has to convert the `curie_map` after dumping (LinkML's own normaliser, `linkml validate --fix`, fails on the SSSOM schema in linkml 1.12.1).
+6. **The canonical format.** Key order, sorting of the mappings and of the `curie_map`, removal of unused prefixes, and the formatting of floating point values are not covered by LinkML. The LinkML dumper writes the keys in the order of the Python class fields (required slots first) and floats as Python does (e.g. `0.3333333333333333` or `1e-05`). See [Canonical SSSOM/JSON format](#canonical-sssomjson-format).
+7. **Compatibility rules.** Prefixes read from the `@context`, and the renaming of pre-1.0 slots (which the LinkML loader rejects as unknown keys), have to be done before loading. See the two compatibility sections below.
+
+In short, a reader that uses LinkML (1) parses the JSON, (2) takes out `@context` (keeping its prefixes only for the compatibility rule) and the extension slots, (3) passes the rest to the LinkML loader, (4) builds the prefix map from the `curie_map` and checks or expands the CURIEs, and (5) propagates. A writer (1) condenses, (2) dumps with the LinkML dumper, (3) converts the `curie_map` to the SimpleDict form and removes empty strings, (4) adds the extension slots, and, for the canonical format, (5) reorders keys, sorts, and formats floats.
 
 
 ## Compatibility with previous versions of the specification
@@ -368,56 +411,19 @@ Implementations MUST NOT follow these rules when serialising to JSON.
 
 ### Prefix declarations in the JSON-LD context
 
-Implementations MAY accept a file that has no `curie_map` slot but a `@context` key whose value is a JSON object. In that case, each entry of the context whose key is a valid prefix name (not starting with `@`) and whose value is a JSON string MUST be treated as if it had been declared in the `curie_map`. Other entries of the context MUST be ignored.
+Implementations SHOULD accept a file that has no `curie_map` slot but a `@context` key whose value is a JSON object. In that case, each entry of the context whose key is a valid prefix name (not starting with `@`) and whose value is a JSON string MUST be treated as if it had been declared in the `curie_map`. Other entries of the context MUST be ignored.
 
 > Non-normative note:
 >
-> This is how sssom-py (up to at least version 0.4.23) writes prefix declarations: it writes no `curie_map` slot, and puts the prefixes in the `@context` instead, next to the term definitions of the SSSOM JSON-LD context.
-
-### Verbose form of the `curie_map` slot
-
-Implementations MAY accept a `curie_map` slot serialised as a JSON object whose values are JSON objects with a `prefix_url` key (and optionally a `prefix_name` key) instead of plain JSON strings.
-
-For example, implementations MAY accept
-
-```json
-"curie_map": {
-  "FOODON": {
-    "prefix_name": "FOODON",
-    "prefix_url": "http://purl.obolibrary.org/obo/FOODON_"
-  }
-}
-```
-
-as an alternative to
-
-```json
-"curie_map": {
-  "FOODON": "http://purl.obolibrary.org/obo/FOODON_"
-}
-```
-
-When this alternative form is encountered, the parser MUST use the key of the entry as the prefix name, and MUST reject the file if a `prefix_name` key is present and differs from it.
+> This is how sssom-py (up to at least version 0.4.23) writes prefix declarations: it writes no `curie_map` slot, and puts the prefixes in the `@context` instead, next to the term definitions of the SSSOM JSON-LD context. All SSSOM/JSON files written by sssom-py so far depend on this rule.
 
 ### Multi-valued slots serialised as scalars
 
 Implementations MAY accept a multi-valued slot serialised as a scalar value rather than as a one-element array. When this alternative form is encountered, the parser MUST treat the scalar as a one-element array.
 
-### Enumeration values serialised as IRIs
-
-Implementations MAY accept a slot whose range is an enumeration with `meaning` properties (e.g. `subject_type`) serialised as a JSON string containing the corresponding IRI (or a CURIE thereof), instead of the textual value of the permissible value.
-
-For example, implementations MAY accept
-
-```json
-"subject_type": "owl:Class"
-```
-
-as an alternative to
-
-```json
-"subject_type": "owl class"
-```
+> Non-normative note:
+>
+> The LinkML JSON loader does this. The LinkML specification counts it as a “repair” normalisation, which parsers MAY perform.
 
 
 ## Canonical SSSOM/JSON format
@@ -443,9 +449,9 @@ A canonical SSSOM/JSON writer:
 
 When writing the root object, a canonical SSSOM/JSON writer:
 
-* MUST write the `@type` key (with the value `"MappingSet"`) as the first key;
-* MUST NOT write a `@context` key;
+* MUST NOT write a `@type` key or a `@context` key;
 * MUST write the slots in the order they appear in the [“Slots” table](MappingSet.md#slots) of the documentation for the `MappingSet` class, except for the `mappings` slot, which MUST be the last key of the root object;
+* MUST write the `curie_map` in the SimpleDict form;
 * MUST NOT include in the `curie_map` the prefix names that are considered “built-in”;
 * MUST NOT include in the `curie_map` any prefix name that is not used anywhere in the set;
 * MUST sort the entries of the `curie_map` in lexicographical order on their key (the prefix name).
@@ -462,7 +468,6 @@ In addition, if [extension slots](spec-model.md#non-standard-slots) are supporte
 
 When writing the `mappings` array, a canonical SSSOM/JSON writer:
 
-* MUST NOT write a `@type` key in the `Mapping` objects;
 * MUST write the slots of each `Mapping` object in the order they appear in the [“Slots” table](Mapping.md#slots) of the documentation for the `Mapping` class;
 * MUST sort the mappings in the same order as a canonical SSSOM/TSV writer would sort the rows of the same set (see [Rules for the mappings block](spec-formats-tsv.md#rules-for-the-mappings-block)).
 
@@ -488,6 +493,7 @@ A canonical SSSOM/JSON writer:
 Considering the following set in the SSSOM/TSV format:
 
 ```
+#sssom_version: "1.1"
 #curie_map:
 #  EXT: https://example.org/properties/
 #  FOODON: http://purl.obolibrary.org/obo/FOODON_
@@ -514,7 +520,7 @@ The same set in canonical SSSOM/JSON:
 
 ```json
 {
-  "@type": "MappingSet",
+  "sssom_version": "1.1",
   "curie_map": {
     "EXT": "https://example.org/properties/",
     "FOODON": "http://purl.obolibrary.org/obo/FOODON_",
@@ -571,6 +577,24 @@ The same set in canonical SSSOM/JSON:
 
 Note that (1) the `ORCID` prefix name is declared in the `curie_map` because it is not built-in, while the built-in `skos`, `semapv`, and `xsd` prefixes are not declared, (2) `creator_id` and `author_id` are arrays even when they have only one value, (3) `subject_type`, `object_type`, and `mapping_date` are condensed on the root object, and (4) the `ext_fooable` values are JSON booleans, as indicated by the `type_hint` of the extension definition.
 
+Without the two `ext_fooable` keys, this document validates against the generated JSON Schema, and the LinkML JSON loader reads it. Dumping the loaded object again with the LinkML JSON dumper gives the same values, with the keys in another order, a `"@type": "MappingSet"` key, and the `curie_map` in the ExpandedDict form:
+
+```json
+"curie_map": {
+  "EXT": {
+    "prefix_name": "EXT",
+    "prefix_url": "https://example.org/properties/"
+  },
+  "FOODON": {
+    "prefix_name": "FOODON",
+    "prefix_url": "http://purl.obolibrary.org/obo/FOODON_"
+  },
+  ...
+}
+```
+
+That output is also valid SSSOM/JSON, though not canonical.
+
 ### A literal mapping set with full-length IRIs
 
 The following set maps two literal strings to a MONDO class. The object is given as a full-length IRI, so the set needs no `curie_map`: `skos` and `semapv` are built-in prefixes.
@@ -599,21 +623,24 @@ The following set maps two literal strings to a MONDO class. The object is given
 }
 ```
 
-The mappings have no `subject_id`. They are valid literal mappings because the `subject_type` of the set, propagated to each mapping, is `rdfs literal`. To convert this set to SSSOM/TSV, the IRIs must be contracted into CURIEs, which requires adding a prefix declaration such as `MONDO: http://purl.obolibrary.org/obo/MONDO_` to the `curie_map`.
+The mappings have no `subject_id`. They are valid literal mappings because the `subject_type` of the set, propagated to each mapping, is `rdfs literal`. The generated JSON Schema rejects this document as it is, and accepts it once `subject_type` is propagated to the mappings (see [JSON Schema](#json-schema)). To convert this set to SSSOM/TSV, the IRIs must be contracted into CURIEs, which requires adding a prefix declaration such as `MONDO: http://purl.obolibrary.org/obo/MONDO_` to the `curie_map`.
 
 ### Invalid examples
 
-Illegal case 1: a multi-valued slot is serialised as a scalar.
+Illegal case 1: a multi-valued slot is serialised as a scalar. (Parsers MAY accept it under the [compatibility rules](#multi-valued-slots-serialised-as-scalars).)
 
 ```json
 {
   "mapping_set_id": "https://example.org/sample-set",
   "license": "https://creativecommons.org/licenses/by/4.0/",
+  "curie_map": {
+    "orcid": "https://orcid.org/"
+  },
   "creator_id": "orcid:0000-0002-7356-1779"
 }
 ```
 
-Illegal case 2: a CURIE uses a prefix name (`KF_FOOD`) that is not declared in the `curie_map`. Since `KF_FOOD:F001` is not a valid IRI either, the file must be rejected.
+Illegal case 2: a CURIE uses a prefix name (`ORCID`) that is not declared in the `curie_map` and is not built-in. The value contains no `://`, so it is a CURIE, and the file must be rejected. The JSON Schema and the LinkML loader both accept this file: the check is SSSOM-specific.
 
 ```json
 {
@@ -622,9 +649,12 @@ Illegal case 2: a CURIE uses a prefix name (`KF_FOOD`) that is not declared in t
   "curie_map": {
     "FOODON": "http://purl.obolibrary.org/obo/FOODON_"
   },
+  "creator_id": [
+    "ORCID:0000-0002-7356-1779"
+  ],
   "mappings": [
     {
-      "subject_id": "KF_FOOD:F001",
+      "subject_id": "FOODON:00002473",
       "predicate_id": "skos:exactMatch",
       "object_id": "FOODON:00002473",
       "mapping_justification": "semapv:ManualMappingCuration"
@@ -652,7 +682,22 @@ Illegal case 3: an enumeration value is serialised as an IRI, and a confidence v
 }
 ```
 
-Illegal case 4: the context is used to rename a slot, and an embedded context appears in a mapping.
+Illegal case 4: in the ExpandedDict form of the `curie_map`, the `prefix_name` differs from the key of the entry.
+
+```json
+{
+  "mapping_set_id": "https://example.org/sample-set",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "curie_map": {
+    "FOODON": {
+      "prefix_name": "FOOD",
+      "prefix_url": "http://purl.obolibrary.org/obo/FOODON_"
+    }
+  }
+}
+```
+
+Illegal case 5: the context is used to rename a slot, and an embedded context appears in a mapping.
 
 ```json
 {
