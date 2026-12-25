@@ -1,0 +1,17 @@
+#curie_map:
+#  HP: http://purl.obolibrary.org/obo/HP_
+#  MP: http://purl.obolibrary.org/obo/MP_
+#  mesh: http://id.nlm.nih.gov/mesh/
+#  orcid: https://orcid.org/
+#mapping_set_id: https://w3id.org/sssom/commons/examples/preprocessing.sssom.tsv
+#license: "https://creativecommons.org/publicdomain/zero/1.0/"
+#creator_id:
+#  - orcid:0000-0002-7356-1779
+#mapping_provider: "https://w3id.org/sssom/core_team"
+#see_also:
+#  - https://github.com/mapping-commons/sssom/issues/226
+#comment: This is an example file for the SSSOM for illustration only. Its contents are entirely fabricated.
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	subject_match_field	object_match_field	match_string	subject_preprocessing	object_preprocessing	comment
+HP:0001250	Seizure	skos:exactMatch	MP:0002064	seizures	semapv:LexicalMatching	rdfs:label	rdfs:label	seizur	semapv:CaseNormalization|semapv:Stemming	semapv:Stemming	The subject label is lower-cased and stemmed, the object label (already lower case) is stemmed. Both become 'seizur'.
+HP:0000365	Hearing impairment	skos:exactMatch	MP:0006325	impaired hearing	semapv:LexicalMatching	rdfs:label	rdfs:label	hear impair	semapv:CaseNormalization|semapv:Tokenization|semapv:Stemming	semapv:Tokenization|semapv:Stemming	Both labels are split into tokens and each token is stemmed, so word order does not matter. Both become the token set 'hear impair'.
+HP:0000478	Abnormality of the eye	skos:exactMatch	mesh:D005124	Eye Abnormalities	semapv:LexicalMatching	rdfs:label	rdfs:label	abnorm eye	semapv:CaseNormalization|semapv:Tokenization|semapv:StopWordRemoval|semapv:Stemming	semapv:CaseNormalization|semapv:Tokenization|semapv:Stemming	The stop words 'of' and 'the' are removed from the subject label only. Both labels become the token set 'abnorm eye'.
