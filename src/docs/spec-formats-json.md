@@ -390,10 +390,10 @@ The rest is SSSOM-specific:
 3. **Propagation and condensation.** These are SSSOM operations on top of the model. See [Propagation and condensation](#propagation-and-condensation). A consequence is that the literal mapping rules of the model, as compiled into the JSON Schema, only work on the propagated form (see [Literal mappings](#literal-mappings)).
 4. **Empty strings.** The LinkML dumper writes, and the loader keeps, an empty string value. SSSOM writers must not write one, and SSSOM readers treat one as absent. See [Empty values](#empty-values).
 5. **The form of the `curie_map` written.** The LinkML dumper writes the ExpandedDict form; SSSOM recommends the SimpleDict form, which is also the form required in the canonical format. A writer that wants the SimpleDict form has to convert the `curie_map` after dumping (LinkML's own normaliser, `linkml validate --fix`, fails on the SSSOM schema in linkml 1.12.1).
-6. **The canonical format.** Key order, sorting of the mappings and of the `curie_map`, removal of unused prefixes, and the formatting of floating point values are not covered by LinkML. The LinkML dumper writes the keys in the order of the Python class fields (required slots first) and floats as Python does (e.g. `0.3333333333333333` or `1e-05`). See [Canonical SSSOM/JSON format](#canonical-sssomjson-format).
+6. **The canonical format.** The canonical content (condensation, sorting of the mappings, removal of unused prefixes, rounding of floating point values) is SSSOM-specific, and LinkML has no canonical JSON serialisation (proposed in [this LinkML issue](https://github.com/linkml/linkml/issues/RFC8785-ISSUE)). The LinkML dumper writes the keys in the order of the Python class fields (required slots first) and floats as Python does (e.g. `1.0` or `1e-05`). See [Canonical SSSOM/JSON format](#canonical-sssomjson-format).
 7. **Compatibility rules.** Prefixes read from the `@context`, and the renaming of pre-1.0 slots (which the LinkML loader rejects as unknown keys), have to be done before loading. See the two compatibility sections below.
 
-In short, a reader that uses LinkML (1) parses the JSON, (2) takes out `@context` (keeping its prefixes only for the compatibility rule) and the extension slots, (3) passes the rest to the LinkML loader, (4) builds the prefix map from the `curie_map` and checks or expands the CURIEs, and (5) propagates. A writer (1) condenses, (2) dumps with the LinkML dumper, (3) converts the `curie_map` to the SimpleDict form and removes empty strings, (4) adds the extension slots, and, for the canonical format, (5) reorders keys, sorts, and formats floats.
+In short, a reader that uses LinkML (1) parses the JSON, (2) takes out `@context` (keeping its prefixes only for the compatibility rule) and the extension slots, (3) passes the rest to the LinkML loader, (4) builds the prefix map from the `curie_map` and checks or expands the CURIEs, and (5) propagates. A writer (1) condenses, (2) dumps with the LinkML dumper, (3) converts the `curie_map` to the SimpleDict form and removes empty strings, (4) adds the extension slots, and, for the canonical format, (5) sorts the mappings, rounds floats, and writes the result with RFC 8785 member order, numbers, and strings, pretty printed.
 
 
 ## Compatibility with previous versions of the specification
@@ -432,56 +432,51 @@ This section defines a “canonical” variant of the SSSOM/JSON format, which h
 
 The rules in this section apply to SSSOM/JSON writers only. SSSOM/JSON writers SHOULD write files in the canonical format, but SSSOM/JSON readers MUST NOT reject a file solely because it does not follow the canonical rules.
 
-### General rules
+A canonical SSSOM/JSON file is obtained in two steps: the mapping set is first brought into a canonical _content_ (rules on the model, which are SSSOM rules), then that content is written with a canonical _serialisation_, which is the JSON Canonicalization Scheme of [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) with pretty printing.
 
-A canonical SSSOM/JSON writer:
+### Rules for the content
 
-* MUST use line breaks made of only the U+000A character (no U+000D, and no U+000D + U+000A sequences);
-* MUST end the file with a single trailing line break;
-* MUST use two-space indentation, with one nesting level per indent;
-* MUST place each key-value pair of an object on its own line, and each item of an array on its own line;
-* MUST insert a single space character (U+0020) immediately after the colon (`:`) that follows a key, and no space before the colon;
-* MUST escape only those characters that JSON requires to be escaped (U+0000 to U+001F, `"`, and `\`), using the two-character escape sequences (`\n`, `\t`, `\"`, `\\`, etc.) where they exist; in particular, characters above U+007F MUST be written as their literal UTF-8 byte sequences, not as `\uXXXX` escapes;
-* MUST serialise identifiers as CURIEs whenever the `curie_map` or the built-in prefixes allow it;
-* MUST condense the propagatable slots whenever possible, as described in the [Condensation](spec-model.md#condensation) section.
-
-### Rules for the root object
-
-When writing the root object, a canonical SSSOM/JSON writer:
+Before serialising a set, a canonical SSSOM/JSON writer:
 
 * MUST NOT write a `@type` key or a `@context` key;
-* MUST write the slots in the order they appear in the [“Slots” table](MappingSet.md#slots) of the documentation for the `MappingSet` class, except for the `mappings` slot, which MUST be the last key of the root object;
+* MUST NOT write any slot with an empty value (see [Empty values](#empty-values));
 * MUST write the `curie_map` in the SimpleDict form;
 * MUST NOT include in the `curie_map` the prefix names that are considered “built-in”;
 * MUST NOT include in the `curie_map` any prefix name that is not used anywhere in the set;
-* MUST sort the entries of the `curie_map` in lexicographical order on their key (the prefix name).
-
-In addition, if [extension slots](spec-model.md#non-standard-slots) are supported, the writer:
-
-* MUST write any extension slot of the mapping set _after_ the standard slots and before the `mappings` slot;
-* MUST sort the extension slots lexicographically on the `property` of their corresponding extension definitions;
-* MUST sort the extension definitions on their `property` value;
-* MUST NOT include an extension definition if the corresponding extension is not used anywhere in the set;
-* MUST write the keys of each extension definition in the order `slot_name`, `property`, `type_hint`.
-
-### Rules for the mappings array
-
-When writing the `mappings` array, a canonical SSSOM/JSON writer:
-
-* MUST write the slots of each `Mapping` object in the order they appear in the [“Slots” table](Mapping.md#slots) of the documentation for the `Mapping` class;
+* MUST serialise identifiers as CURIEs whenever the `curie_map` or the built-in prefixes allow it;
+* MUST condense the propagatable slots whenever possible, as described in the [Condensation](spec-model.md#condensation) section;
+* MUST round floating point values to at most three digits after the decimal point, rounding the last digit to the nearest neighbour (rounding up if both neighbours are equidistant), as a canonical SSSOM/TSV writer does;
 * MUST sort the mappings in the same order as a canonical SSSOM/TSV writer would sort the rows of the same set (see [Rules for the mappings block](spec-formats-tsv.md#rules-for-the-mappings-block)).
 
 In addition, if [extension slots](spec-model.md#non-standard-slots) are supported, the writer:
 
-* MUST write any extension slot of a `Mapping` object _after_ its standard slots;
-* MUST sort the extension slots lexicographically on the `property` of their corresponding extension definitions.
+* MUST sort the extension definitions on their `property` value;
+* MUST NOT include an extension definition if the corresponding extension is not used anywhere in the set.
 
-### Rules for floating point values
+### Rules for the serialisation
 
-A canonical SSSOM/JSON writer:
+A canonical SSSOM/JSON writer MUST follow RFC 8785 for:
 
-* MUST serialise floating point values with at least one and up to three digits after the decimal point (e.g. `1.0`, `0.95`, `0.333`), rounding the last digit to the nearest neighbour (rounding up if both neighbours are equidistant);
-* MUST NOT use scientific notation (e.g. `9.5e-1`) for any floating point value.
+* the order of object members: the members of every object are sorted on their keys, comparing the keys as arrays of UTF-16 code units ([RFC 8785 §3.2.3](https://www.rfc-editor.org/rfc/rfc8785#section-3.2.3)). For keys made of ASCII characters only, such as the SSSOM slot names, this is the same as sorting them on their Unicode code points;
+* the serialisation of numbers, which is the one of ECMAScript ([RFC 8785 §3.2.2.3](https://www.rfc-editor.org/rfc/rfc8785#section-3.2.2.3)): for example, `0.95` is written `0.95`, and `1.0` is written `1`;
+* the serialisation of strings ([RFC 8785 §3.2.2.2](https://www.rfc-editor.org/rfc/rfc8785#section-3.2.2.2)): only `"`, `\`, and the characters U+0000 to U+001F are escaped, using `\b`, `\t`, `\n`, `\f`, `\r`, `\"`, and `\\` where they exist and `\u00xx` (lowercase hexadecimal) otherwise; all other characters, including those above U+007F, are written as they are.
+
+Instead of the RFC 8785 rule that no whitespace is written between tokens, a canonical SSSOM/JSON writer MUST pretty print the file as follows:
+
+* two-space indentation, with one nesting level per indent;
+* each member of an object and each element of an array on its own line;
+* a single space character (U+0020) after the colon (`:`) that follows a key, and no space before it;
+* empty arrays and empty objects written as `[]` and `{}`;
+* UTF-8 encoding, without escaping non-ASCII characters;
+* line breaks made of only the U+000A character (no U+000D), and a single line break at the end of the file.
+
+A canonical SSSOM/JSON file is therefore not byte-identical to the RFC 8785 serialisation of the same document. Removing all the whitespace outside string values from a canonical SSSOM/JSON file gives its RFC 8785 serialisation.
+
+> Non-normative notes:
+>
+> 1. As a consequence of the member order, the `mappings` slot is not necessarily the last key of the root object, and extension slots are sorted among the standard slots on their `slot_name`.
+> 2. In Python, `json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n"` gives the canonical serialisation of a set in canonical content, except for numbers: Python writes `1.0` where RFC 8785 writes `1`. The [`rfc8785`](https://pypi.org/project/rfc8785/) package on PyPI serialises numbers (and strings) as RFC 8785 requires.
+> 3. LinkML has no canonical JSON output yet. Adding one, with the pretty printed variant used here, is proposed in [this LinkML issue](https://github.com/linkml/linkml/issues/RFC8785-ISSUE).
 
 
 ## Examples
@@ -520,64 +515,64 @@ The same set in canonical SSSOM/JSON:
 
 ```json
 {
-  "sssom_version": "1.1",
+  "creator_id": [
+    "ORCID:0000-0002-7356-1779"
+  ],
   "curie_map": {
     "EXT": "https://example.org/properties/",
     "FOODON": "http://purl.obolibrary.org/obo/FOODON_",
     "KF_FOOD": "https://kewl-foodie.inc/food/",
     "ORCID": "https://orcid.org/"
   },
-  "mapping_set_id": "https://example.org/sample-set",
-  "mapping_set_description": "Manually curated alignment of KEWL FOODIE INC internal food and nutrition database with Food Ontology (FOODON).",
-  "creator_id": [
-    "ORCID:0000-0002-7356-1779"
-  ],
-  "license": "https://creativecommons.org/licenses/by/4.0/",
-  "subject_type": "owl class",
-  "object_type": "owl class",
-  "mapping_date": "2025-07-14",
   "extension_definitions": [
     {
-      "slot_name": "ext_fooable",
       "property": "EXT:isFooable",
+      "slot_name": "ext_fooable",
       "type_hint": "xsd:boolean"
     }
   ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "mapping_date": "2025-07-14",
+  "mapping_set_description": "Manually curated alignment of KEWL FOODIE INC internal food and nutrition database with Food Ontology (FOODON).",
+  "mapping_set_id": "https://example.org/sample-set",
   "mappings": [
     {
-      "subject_id": "KF_FOOD:F001",
-      "subject_label": "apple",
-      "predicate_id": "skos:exactMatch",
-      "object_id": "FOODON:00002473",
-      "object_label": "apple (whole)",
-      "mapping_justification": "semapv:ManualMappingCuration",
       "author_id": [
         "ORCID:0000-0002-7356-1779"
       ],
       "confidence": 0.95,
-      "ext_fooable": true
+      "ext_fooable": true,
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "object_id": "FOODON:00002473",
+      "object_label": "apple (whole)",
+      "predicate_id": "skos:exactMatch",
+      "subject_id": "KF_FOOD:F001",
+      "subject_label": "apple"
     },
     {
-      "subject_id": "KF_FOOD:F002",
-      "subject_label": "gala",
-      "predicate_id": "skos:exactMatch",
-      "object_id": "FOODON:00003348",
-      "object_label": "Gala apple (whole)",
-      "mapping_justification": "semapv:ManualMappingCuration",
       "author_id": [
         "ORCID:0000-0002-7356-1779",
         "ORCID:0000-0002-6095-8718"
       ],
-      "confidence": 1.0,
-      "ext_fooable": false
+      "confidence": 1,
+      "ext_fooable": false,
+      "mapping_justification": "semapv:ManualMappingCuration",
+      "object_id": "FOODON:00003348",
+      "object_label": "Gala apple (whole)",
+      "predicate_id": "skos:exactMatch",
+      "subject_id": "KF_FOOD:F002",
+      "subject_label": "gala"
     }
-  ]
+  ],
+  "object_type": "owl class",
+  "sssom_version": "1.1",
+  "subject_type": "owl class"
 }
 ```
 
-Note that (1) the `ORCID` prefix name is declared in the `curie_map` because it is not built-in, while the built-in `skos`, `semapv`, and `xsd` prefixes are not declared, (2) `creator_id` and `author_id` are arrays even when they have only one value, (3) `subject_type`, `object_type`, and `mapping_date` are condensed on the root object, and (4) the `ext_fooable` values are JSON booleans, as indicated by the `type_hint` of the extension definition.
+Note that (1) the `ORCID` prefix name is declared in the `curie_map` because it is not built-in, while the built-in `skos`, `semapv`, and `xsd` prefixes are not declared, (2) `creator_id` and `author_id` are arrays even when they have only one value, (3) `subject_type`, `object_type`, and `mapping_date` are condensed on the root object, (4) the `ext_fooable` values are JSON booleans, as indicated by the `type_hint` of the extension definition, (5) the keys of every object are sorted, so the `ext_fooable` extension slot sits among the standard slots and `mappings` is not the last key, and (6) the confidence of the second mapping is written `1`, as RFC 8785 writes the number 1.0.
 
-Without the two `ext_fooable` keys, this document validates against the generated JSON Schema, and the LinkML JSON loader reads it. Dumping the loaded object again with the LinkML JSON dumper gives the same values, with the keys in another order, a `"@type": "MappingSet"` key, and the `curie_map` in the ExpandedDict form:
+Without the two `ext_fooable` keys, this document validates against the generated JSON Schema, and the LinkML JSON loader reads it. The loader reads the confidence `1` as the double 1.0. Dumping the loaded object again with the LinkML JSON dumper gives the same values, with the keys in another order, `1.0` instead of `1`, a `"@type": "MappingSet"` key, and the `curie_map` in the ExpandedDict form:
 
 ```json
 "curie_map": {
@@ -597,29 +592,29 @@ That output is also valid SSSOM/JSON, though not canonical.
 
 ### A literal mapping set with full-length IRIs
 
-The following set maps two literal strings to a MONDO class. The object is given as a full-length IRI, so the set needs no `curie_map`: `skos` and `semapv` are built-in prefixes.
+The following set, in canonical SSSOM/JSON, maps two literal strings to a MONDO class. The object is given as a full-length IRI, so the set needs no `curie_map`: `skos` and `semapv` are built-in prefixes.
 
 ```json
 {
-  "mapping_set_id": "https://example.org/literal-set",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "subject_type": "rdfs literal",
+  "mapping_set_id": "https://example.org/literal-set",
   "mappings": [
     {
-      "subject_label": "high blood pressure",
-      "predicate_id": "skos:exactMatch",
+      "mapping_justification": "semapv:LexicalMatching",
       "object_id": "http://purl.obolibrary.org/obo/MONDO_0005044",
       "object_label": "hypertensive disorder",
-      "mapping_justification": "semapv:LexicalMatching"
+      "predicate_id": "skos:exactMatch",
+      "subject_label": "Bluthochdruck"
     },
     {
-      "subject_label": "Bluthochdruck",
-      "predicate_id": "skos:exactMatch",
+      "mapping_justification": "semapv:LexicalMatching",
       "object_id": "http://purl.obolibrary.org/obo/MONDO_0005044",
       "object_label": "hypertensive disorder",
-      "mapping_justification": "semapv:LexicalMatching"
+      "predicate_id": "skos:exactMatch",
+      "subject_label": "high blood pressure"
     }
-  ]
+  ],
+  "subject_type": "rdfs literal"
 }
 ```
 
