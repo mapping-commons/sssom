@@ -5,22 +5,15 @@ This draft follows one principle: SSSOM/JSON is the JSON form that LinkML define
 MappingSet class, so that an implementation can read and write it with LinkML's own JSON
 loader, JSON dumper, and generated JSON Schema, plus the short list of rules given in the
 "Rules beyond the LinkML JSON form" section. The questions of the first draft that could be
-settled by checking what LinkML (1.12.1) does are settled in the text. These remain open:
+settled by checking what LinkML (1.12.1) does are settled in the text. Also settled: CURIEs
+and IRIs are both allowed, told apart by the LinkML rule; extension slot values are typed JSON
+values derived from the type_hint; `extra_slots` on the `mapping set` and `mapping` classes
+will be proposed in a separate schema PR. These remain open:
 
-1. Identifiers: the page allows CURIEs and IRIs, as the LinkML `uriorcurie` type does, and
-   tells them apart with the rule LinkML itself uses (a value containing `://` is an IRI,
-   anything else is a CURIE). Alternative: CURIEs only, as in SSSOM/TSV. Then every JSON
-   string value would be identical to the TSV cell, and converting to TSV could never fail.
-2. Extension slot values: typed JSON values derived from the type_hint (`true`, `1`, `0.5`),
-   or always JSON strings, as in SSSOM/TSV? Strings would need no type_hint to read or write.
-3. Adding `extra_slots` to the `mapping set` and `mapping` classes would make the generated
-   JSON Schema accept extension slots (checked on a copy of the schema). linkml-runtime's
-   Python classes and json_loader still reject unknown keys, so readers would still have to
-   set extension slots aside before loading. Worth a schema change, in a separate PR?
-4. The JSON-LD context URL: https://w3id.org/sssom/sssom.context.jsonld and
+1. The JSON-LD context URL: https://w3id.org/sssom/sssom.context.jsonld and
    https://w3id.org/sssom/sssom_schema.context.jsonld both end in a 404 today. Which one do we
    publish? And do we keep recommending `.sssom.jsonld` for files with a `@context`?
-5. The canonical form writes no `@type` key, so that a canonical file (without extension
+2. The canonical form writes no `@type` key, so that a canonical file (without extension
    slots) validates against the generated JSON Schema as it is. LinkML's json_dumper and
    sssom-py write `"@type": "MappingSet"` by default. The first draft required `@type` first.
 -->
@@ -390,7 +383,7 @@ The rest is SSSOM-specific:
 3. **Propagation and condensation.** These are SSSOM operations on top of the model. See [Propagation and condensation](#propagation-and-condensation). A consequence is that the literal mapping rules of the model, as compiled into the JSON Schema, only work on the propagated form (see [Literal mappings](#literal-mappings)).
 4. **Empty strings.** The LinkML dumper writes, and the loader keeps, an empty string value. SSSOM writers must not write one, and SSSOM readers treat one as absent. See [Empty values](#empty-values).
 5. **The form of the `curie_map` written.** The LinkML dumper writes the ExpandedDict form; SSSOM recommends the SimpleDict form, which is also the form required in the canonical format. A writer that wants the SimpleDict form has to convert the `curie_map` after dumping (LinkML's own normaliser, `linkml validate --fix`, fails on the SSSOM schema in linkml 1.12.1).
-6. **The canonical format.** The canonical content (condensation, sorting of the mappings, removal of unused prefixes, rounding of floating point values) is SSSOM-specific, and LinkML has no canonical JSON serialisation (proposed in [this LinkML issue](https://github.com/linkml/linkml/issues/RFC8785-ISSUE)). The LinkML dumper writes the keys in the order of the Python class fields (required slots first) and floats as Python does (e.g. `1.0` or `1e-05`). See [Canonical SSSOM/JSON format](#canonical-sssomjson-format).
+6. **The canonical format.** The canonical content (condensation, sorting of the mappings, removal of unused prefixes, rounding of floating point values) is SSSOM-specific, and LinkML has no canonical JSON serialisation (proposed in [this LinkML issue](https://github.com/linkml/linkml/issues/4465)). The LinkML dumper writes the keys in the order of the Python class fields (required slots first) and floats as Python does (e.g. `1.0` or `1e-05`). See [Canonical SSSOM/JSON format](#canonical-sssomjson-format).
 7. **Compatibility rules.** Prefixes read from the `@context`, and the renaming of pre-1.0 slots (which the LinkML loader rejects as unknown keys), have to be done before loading. See the two compatibility sections below.
 
 In short, a reader that uses LinkML (1) parses the JSON, (2) takes out `@context` (keeping its prefixes only for the compatibility rule) and the extension slots, (3) passes the rest to the LinkML loader, (4) builds the prefix map from the `curie_map` and checks or expands the CURIEs, and (5) propagates. A writer (1) condenses, (2) dumps with the LinkML dumper, (3) converts the `curie_map` to the SimpleDict form and removes empty strings, (4) adds the extension slots, and, for the canonical format, (5) sorts the mappings, rounds floats, and writes the result with RFC 8785 member order, numbers, and strings, pretty printed.
@@ -476,7 +469,7 @@ A canonical SSSOM/JSON file is therefore not byte-identical to the RFC 8785 seri
 >
 > 1. As a consequence of the member order, the `mappings` slot is not necessarily the last key of the root object, and extension slots are sorted among the standard slots on their `slot_name`.
 > 2. In Python, `json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n"` gives the canonical serialisation of a set in canonical content, except for numbers: Python writes `1.0` where RFC 8785 writes `1`. The [`rfc8785`](https://pypi.org/project/rfc8785/) package on PyPI serialises numbers (and strings) as RFC 8785 requires.
-> 3. LinkML has no canonical JSON output yet. Adding one, with the pretty printed variant used here, is proposed in [this LinkML issue](https://github.com/linkml/linkml/issues/RFC8785-ISSUE).
+> 3. LinkML has no canonical JSON output yet. Adding one, with the pretty printed variant used here, is proposed in [this LinkML issue](https://github.com/linkml/linkml/issues/4465).
 
 
 ## Examples
