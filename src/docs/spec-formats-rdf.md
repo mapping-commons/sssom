@@ -38,7 +38,13 @@ A metadata slot on any given SSSOM object (such as a `Mapping` or a
 The following rules determine how the value of a slot is represented as the
 object of a RDF triple.
 
-#### For slots typed as `sssom:EntityReference`
+#### For slots typed as `linkml:string`
+
+(e.g. `subject_label`, `comment`…)
+
+The value MUST be represented as a `xsd:string` literal.
+
+#### For slots typed as `sssom:EntityReference` or `linkml:Uriorcurie`
 
 (e.g. `subject_id`, `mapping_justification`, `subject_source`…)
 
@@ -351,6 +357,13 @@ as an alternative to
 ?mapping sssom:predicate_modifier sssom:NegatedPredicate .
 ```
 
+Implementations MAY accept `owl:DataProperty`
+(`http://www.w3.org/2002/07/owl#DataProperty`), as used by sets produced under
+SSSOM 1.0, as an alternative to `owl:DatatypeProperty` for the
+`owl data property` value of the `EntityTypeEnum` enumeration. Implementations,
+including those that target SSSOM 1.0, MUST NOT use `owl:DataProperty` when
+writing SSSOM/RDF.
+
 ### Representation of a `MappingSet` object
 
 Implementations MAY accept a `MappingSet` object represented as a blank node,
@@ -421,6 +434,7 @@ A valid serialisation of that set in RDF/Turtle would be:
   dcterms:description "Manually curated alignment of KEWL FOODIE INC internal food and nutrition database with Food Ontology (FOODON). Intended to be used for ontological analysis and grouping of KEWL FOODIE INC related data.";
   dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
   sssom:extension_definitions [
+      a sssom:ExtensionDefinition;
       sssom:property EXT:isFooable;
       sssom:slot_name "ext_fooable";
       sssom:type_hint xsd:boolean

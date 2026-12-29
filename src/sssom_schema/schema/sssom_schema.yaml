@@ -43,7 +43,7 @@ enums:
       owl object property:
         meaning: owl:ObjectProperty
       owl data property:
-        meaning: owl:DataProperty
+        meaning: owl:DatatypeProperty
       owl annotation property:
         meaning: owl:AnnotationProperty
       owl named individual:

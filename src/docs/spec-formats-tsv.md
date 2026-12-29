@@ -155,7 +155,7 @@ Upon encountering a `match_type` slot, implementations supporting pre-1.0 versio
 | `match_type` value | `mapping_justification` value |
 | ------------------ | ----------------------------- |
 | Lexical            | semapv:LexicalMatching        |
-| Logical            | semapv:LogicalMatching        |
+| Logical            | semapv:LogicalReasoning       |
 | HumanCurated       | semapv:ManualMappingCuration  |
 | Complex            | semapv:CompositeMatching      |
 | Unspecified        | semapv:UnspecifiedMatching    |
@@ -204,6 +204,32 @@ A canonical SSSOM/TSV writer:
 * MUST use line breaks made of only the U+000A character (no U+000D, and no U+000D + U+000A sequences);
 * MUST condense the slots whenever possible, as described in the [Condensation](#condensation) section.
 
+#### Formatting floating point values
+
+<a id="formatting-floats"></a>
+
+The following rules apply whenever a floating point value needs to be written:
+
+1. The non-fractional part MUST NOT be omitted, even if it is zero. For example,
+   `0.7` MUST NOT be written as `.7`.
+2. The fractional part MUST be truncated to _up to_ 3 digits _as needed_. If the
+   fractional part can be written in less than 3 digits, then it MUST NOT be
+   right-padded with zeros. For example, `0.7` MUST NOT be written as `0.700`.
+3. If the fractional part needs to be truncated, the value MUST be rounded to
+   the nearest value representable with 3 digits, rounding half away from zero.
+   This corresponds to the _roundTiesToAway_ mode as defined by [IEEE 754-2019
+   §4.3.1](https://doi.org/10.1109/IEEESTD.2019.8766229).
+
+The following table gives some examples of rounding after truncation:
+
+| Original value | Canonical representation |
+| -------------- | ------------------------ |
+| 0.7832...      | 0.783                    |
+| 0.7835...      | 0.784                    |
+| 0.7836...      | 0.784                    |
+| -0.7832...     | -0.783                   |
+| -0.7836...     | -0.784                   |
+| -0.7835...     | -0.784                   |
 
 ### Rules for the metadata block
 
@@ -211,6 +237,7 @@ When writing the metadata block, a canonical SSSOM/TSV writer:
 
 * MUST embed the metadata block in the same file as the TSV section (no external metadata);
 * MUST NOT insert additional space characters between the initial `#` character and the YAML content;
+* MUST use exactly two space characters (U+0020) for each level of YAML indentation;
 * MUST serialise multi-valued slots as YAML “block sequences” ([YAML Specification §8.2.1](https://yaml.org/spec/1.2.2/#821-block-sequences)) – even when the list of values contains only one item;
 * MUST serialise scalar values in YAML “plain style” ([YAML Specification §7.3.3](https://yaml.org/spec/1.2.2/#733-plain-style)) whenever possible, otherwise in “double-quoted style” ([YAML Specification §7.3.1](https://yaml.org/spec/1.2.2/#731-double-quoted-style));
 * MUST serialise the slots in the order they appear in the [“Slots” table](MappingSet.md#slots), in the documentation for the `MappingSet` class;
@@ -231,7 +258,6 @@ In addition, if [extension slots](spec-model.md#non-standard-slots) are supporte
 When writing the mappings block, a canonical SSSOM/TSV writer:
 
 * MUST quote values only when needed, as per the rules in the [Quoting](#quoting) section;
-* MUST serialise floating point values with up to three digits as needed after the decimal point, rounding the last digit to the nearest neighbour (rounding up if both neighbours are equidistant);
 * MUST write the columns in the order the slots appear in the [“Slots” table](Mapping.md#slots), in the documentation for the `Mapping` class;
 * MUST sort the mappings in lexicographical order on all their slots, in the order the slots appear in the [“Slots” table](Mapping.md#slots).
 
