@@ -38,7 +38,13 @@ A metadata slot on any given SSSOM object (such as a `Mapping` or a
 The following rules determine how the value of a slot is represented as the
 object of a RDF triple.
 
-#### For slots typed as `sssom:EntityReference`
+#### For slots typed as `linkml:string`
+
+(e.g. `subject_label`, `comment`…)
+
+The value MUST be represented as a `xsd:string` literal.
+
+#### For slots typed as `sssom:EntityReference` or `linkml:Uriorcurie`
 
 (e.g. `subject_id`, `mapping_justification`, `subject_source`…)
 
@@ -428,6 +434,7 @@ A valid serialisation of that set in RDF/Turtle would be:
   dcterms:description "Manually curated alignment of KEWL FOODIE INC internal food and nutrition database with Food Ontology (FOODON). Intended to be used for ontological analysis and grouping of KEWL FOODIE INC related data.";
   dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
   sssom:extension_definitions [
+      a sssom:ExtensionDefinition;
       sssom:property EXT:isFooable;
       sssom:slot_name "ext_fooable";
       sssom:type_hint xsd:boolean
