@@ -605,10 +605,6 @@ slots:
     examples:
       - value: orcid:0000-0002-7356-1779
         description: The ORCID of the creator of the mapping.
-      - value: orcid:0000-0002-6601-2165
-        description: >-
-          Used together with the previous value when the mapping has two
-          creators: the ORCID of the second creator.
     annotations:
       examples_tsv:
         value:
@@ -638,10 +634,6 @@ slots:
     examples:
       - value: Nicolas Matentzoglu
         description: The human-readable name of the creator of the mapping.
-      - value: Chris Mungall
-        description: >-
-          Used together with the previous value when the mapping has two
-          creators: the human-readable name of the second creator.
     annotations:
       examples_tsv:
         value:
@@ -668,10 +660,6 @@ slots:
     examples:
       - value: orcid:0000-0002-7356-1779
         description: The ORCID of the author of the mapping.
-      - value: orcid:0000-0002-6601-2165
-        description: >-
-          Used together with the previous value when the mapping has two
-          authors: the ORCID of the second author.
     annotations:
       examples_tsv:
         value:
@@ -693,10 +681,6 @@ slots:
     examples:
       - value: Nicolas Matentzoglu
         description: The human-readable name of the author of the mapping.
-      - value: Chris Mungall
-        description: >-
-          Used together with the previous value when the mapping has two
-          authors: the human-readable name of the second author.
     annotations:
       examples_tsv:
         value:
@@ -714,10 +698,6 @@ slots:
     examples:
       - value: orcid:0000-0002-7356-1779
         description: The ORCID of the reviewer of the mapping.
-      - value: orcid:0000-0002-6601-2165
-        description: >-
-          Used together with the previous value when the mapping has two
-          reviewers: the ORCID of the second reviewer.
     annotations:
       examples_tsv:
         value:
@@ -739,10 +719,6 @@ slots:
     examples:
       - value: Nicolas Matentzoglu
         description: The human-readable name of the reviewer of the mapping.
-      - value: Chris Mungall
-        description: >-
-          Used together with the previous value when the mapping has two
-          reviewers: the human-readable name of the second reviewer.
     annotations:
       examples_tsv:
         value:
@@ -914,11 +890,6 @@ slots:
         description: >-
           Indicates that mapping_cardinality is computed relatively to all
           mappings that have the same predicate.
-      - value: object_source
-        description: >-
-          Used together with the previous value to indicate that
-          mapping_cardinality is computed relatively to all mappings that have
-          the same predicate and the same object source.
     see_also:
       - https://github.com/mapping-commons/sssom/issues/467
       - https://github.com/mapping-commons/sssom/blob/master/examples/schema/cardinality-scope-predicate.sssom.tsv
@@ -1294,15 +1265,6 @@ slots:
           (MSI)](https://github.com/ts4nfdi/mapping-sameness-identifier)
           `36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a`, to
           get mapping CHEBI:28646-skos:exactMatch-mesh:C000089
-      - value: mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e
-        description:
-          Used together with the previous value when the mapping
-          CHEBI:28646-skos:exactMatch-cas:645-92-1, represented with the
-          [mapping sameness identifier
-          (MSI)](https://github.com/ts4nfdi/mapping-sameness-identifier)
-          `bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e`, is
-          chained with mesh:C000089-skos:exactMatch-CHEBI:28646 to infer
-          mesh:C000089-skos:exactMatch-cas:645-92-1.
   see_also:
     description:
       A URL specific for the mapping instance. E.g. for kboom we have a
