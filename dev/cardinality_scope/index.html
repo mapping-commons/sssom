@@ -996,6 +996,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples-in-sssomtsv" class="md-nav__link">
+    Examples in SSSOM/TSV
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#see-also" class="md-nav__link">
     See Also
   </a>
@@ -1047,11 +1054,23 @@
 <p><code>predicate_id</code></p>
 <p><strong>Description</strong>: Indicates that mapping_cardinality is computed relatively to all mappings that have the same predicate.</p>
 </div>
+<h2 id="examples-in-sssomtsv">Examples in SSSOM/TSV</h2>
+<p>These examples show how values of this slot are written in the <a href="../spec-formats-tsv/">SSSOM/TSV</a> serialisation.</p>
 <div class="admonition example">
-<p class="admonition-title">Example: predicate_id|object_source</p>
-<p><strong>Example value</strong>:</p>
-<p><code>predicate_id|object_source</code></p>
-<p><strong>Description</strong>: Indicates that mapping_cardinality is computed relatively to all mappings that have the same predicate and the same object source. Note that this is how the example would look like specifically in the SSSOM/TSV format, where multivalued slots like <code>cardinality_scope</code> are represented as a single string containing <code>|</code>-separated values.</p>
+<p class="admonition-title">Example in SSSOM/TSV</p>
+<p><strong>Value in SSSOM/TSV</strong>:</p>
+<div class="highlight"><pre><span></span><code>predicate_id|object_source
+</code></pre></div>
+<p><strong>Description</strong>: Indicates that mapping_cardinality is computed relatively to all mappings that have the same predicate and the same object source, in the mappings block of a SSSOM/TSV file, where the values of a multivalued slot are separated by <code>|</code> characters.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Example in SSSOM/TSV</p>
+<p><strong>Value in SSSOM/TSV</strong>:</p>
+<div class="highlight"><pre><span></span><code>#cardinality_scope:
+#  - predicate_id
+#  - object_source
+</code></pre></div>
+<p><strong>Description</strong>: The same scope set on the mapping set, in the metadata block of a SSSOM/TSV file, where the values of a multivalued slot are written as a YAML list.</p>
 </div>
 <h2 id="see-also">See Also</h2>
 <p>These are some relevant resources you might find useful to get additional information about the element,
@@ -1076,6 +1095,22 @@ annotations:
   added_in:
     tag: added_in
     value: '1.1'
+  examples_tsv:
+    tag: examples_tsv
+    value:
+    - value: predicate_id|object_source
+      description: Indicates that mapping_cardinality is computed relatively to all
+        mappings that have the same predicate and the same object source, in the mappings
+        block of a SSSOM/TSV file, where the values of a multivalued slot are separated
+        by `|` characters.
+    - value: '#cardinality_scope:
+
+        #  - predicate_id
+
+        #  - object_source'
+      description: The same scope set on the mapping set, in the metadata block of
+        a SSSOM/TSV file, where the values of a multivalued slot are written as a
+        YAML list.
 description: A list of mapping slots that define the scope for the value found in
   the mapping_cardinality slot. Mappings are considered to belong to the same scope
   if they have the same value for all slots listed in the scope. If no scope is defined,
@@ -1086,12 +1121,6 @@ examples:
 - value: predicate_id
   description: Indicates that mapping_cardinality is computed relatively to all mappings
     that have the same predicate.
-- value: predicate_id|object_source
-  description: Indicates that mapping_cardinality is computed relatively to all mappings
-    that have the same predicate and the same object source. Note that this is how
-    the example would look like specifically in the SSSOM/TSV format, where multivalued
-    slots like `cardinality_scope` are represented as a single string containing `|`-separated
-    values.
 from_schema: https://w3id.org/sssom/schema/
 see_also:
 - https://github.com/mapping-commons/sssom/issues/467

@@ -1118,17 +1118,28 @@ attributes:
     maximum_value: 1.0
   creator_id:
     name: creator_id
+    annotations:
+      examples_tsv:
+        tag: examples_tsv
+        value:
+        - value: orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165
+          description: The ORCIDs of two creators of a mapping, in the mappings block
+            of a SSSOM/TSV file, where the values of a multivalued slot are separated
+            by `|` characters.
+        - value: '#creator_id:
+
+            #  - orcid:0000-0002-7356-1779
+
+            #  - orcid:0000-0002-6601-2165'
+          description: The ORCIDs of two creators of a mapping set, in the metadata
+            block of a SSSOM/TSV file, where the values of a multivalued slot are
+            written as a YAML list.
     description: Identifies the persons or groups responsible for the creation of
       the mapping. The creator is the agent that put the mapping in its published
       form, which may be different from the author, which is a person that was actively
       involved in the assertion of the mapping. Recommended to be a list of ORCIDs
       or otherwise identifying URIs.
     examples:
-    - value: orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165
-      description: The ORCID of the (multiple) creators of the mapping. Note that
-        this is how the example would look like specifically in the SSSOM/TSV format,
-        where multivalued slots such as `creator_id` are represented as single strings
-        containing `|`-separated values.
     - value: orcid:0000-0002-7356-1779
       description: The ORCID of the creator of the mapping.
     from_schema: https://w3id.org/sssom/schema/
@@ -1142,17 +1153,28 @@ attributes:
     multivalued: true
   creator_label:
     name: creator_label
+    annotations:
+      examples_tsv:
+        tag: examples_tsv
+        value:
+        - value: Nicolas Matentzoglu|Chris Mungall
+          description: The human-readable names of two creators of a mapping, in the
+            mappings block of a SSSOM/TSV file, where the values of a multivalued
+            slot are separated by `|` characters.
+        - value: '#creator_label:
+
+            #  - Nicolas Matentzoglu
+
+            #  - Chris Mungall'
+          description: The human-readable names of two creators of a mapping set,
+            in the metadata block of a SSSOM/TSV file, where the values of a multivalued
+            slot are written as a YAML list.
     description: A string representing the creator of this mapping. This should only
       be used in the absence of a proper semantic identifier (which would be stored
       in creator_id) for that creator. It is not expected that there should be any
       link between creator_id and creator_label; in particular, creator_label is not
       intended to provide a human-friendly version of an identifier in creator_id.
     examples:
-    - value: Nicolas Matentzoglu|Chris Mungall
-      description: The human-readable names of the (multiple) creators of the mapping.
-        Note that this is how the example would look like specifically in the SSSOM/TSV
-        format, where multivalued slots such as `creator_label` are represented as
-        single strings containing `|`-separated values.
     - value: Nicolas Matentzoglu
       description: The human-readable name of the creator of the mapping.
     from_schema: https://w3id.org/sssom/schema/
@@ -1359,6 +1381,22 @@ attributes:
       added_in:
         tag: added_in
         value: '1.1'
+      examples_tsv:
+        tag: examples_tsv
+        value:
+        - value: predicate_id|object_source
+          description: Indicates that mapping_cardinality is computed relatively to
+            all mappings that have the same predicate and the same object source,
+            in the mappings block of a SSSOM/TSV file, where the values of a multivalued
+            slot are separated by `|` characters.
+        - value: '#cardinality_scope:
+
+            #  - predicate_id
+
+            #  - object_source'
+          description: The same scope set on the mapping set, in the metadata block
+            of a SSSOM/TSV file, where the values of a multivalued slot are written
+            as a YAML list.
     description: A list of mapping slots that define the scope for the value found
       in the mapping_cardinality slot. Mappings are considered to belong to the same
       scope if they have the same value for all slots listed in the scope. If no scope
@@ -1369,12 +1407,6 @@ attributes:
     - value: predicate_id
       description: Indicates that mapping_cardinality is computed relatively to all
         mappings that have the same predicate.
-    - value: predicate_id|object_source
-      description: Indicates that mapping_cardinality is computed relatively to all
-        mappings that have the same predicate and the same object source. Note that
-        this is how the example would look like specifically in the SSSOM/TSV format,
-        where multivalued slots like `cardinality_scope` are represented as a single
-        string containing `|`-separated values.
     from_schema: https://w3id.org/sssom/schema/
     see_also:
     - https://github.com/mapping-commons/sssom/issues/467

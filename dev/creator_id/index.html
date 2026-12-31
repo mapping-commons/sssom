@@ -996,6 +996,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples-in-sssomtsv" class="md-nav__link">
+    Examples in SSSOM/TSV
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#schema-developer-documentation" class="md-nav__link">
     Schema developer documentation
   </a>
@@ -1035,33 +1042,56 @@
 </ul>
 <h2 id="examples">Examples</h2>
 <div class="admonition example">
-<p class="admonition-title">Example: orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165</p>
-<p><strong>Example value</strong>:</p>
-<p><code>orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165</code></p>
-<p><strong>Description</strong>: The ORCID of the (multiple) creators of the mapping. Note that this is how the example would look like specifically in the SSSOM/TSV format, where multivalued slots such as <code>creator_id</code> are represented as single strings containing <code>|</code>-separated values.</p>
-</div>
-<div class="admonition example">
 <p class="admonition-title">Example: orcid:0000-0002-7356-1779</p>
 <p><strong>Example value</strong>:</p>
 <p><code>orcid:0000-0002-7356-1779</code></p>
 <p><strong>Description</strong>: The ORCID of the creator of the mapping.</p>
+</div>
+<h2 id="examples-in-sssomtsv">Examples in SSSOM/TSV</h2>
+<p>These examples show how values of this slot are written in the <a href="../spec-formats-tsv/">SSSOM/TSV</a> serialisation.</p>
+<div class="admonition example">
+<p class="admonition-title">Example in SSSOM/TSV</p>
+<p><strong>Value in SSSOM/TSV</strong>:</p>
+<div class="highlight"><pre><span></span><code>orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165
+</code></pre></div>
+<p><strong>Description</strong>: The ORCIDs of two creators of a mapping, in the mappings block of a SSSOM/TSV file, where the values of a multivalued slot are separated by <code>|</code> characters.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Example in SSSOM/TSV</p>
+<p><strong>Value in SSSOM/TSV</strong>:</p>
+<div class="highlight"><pre><span></span><code>#creator_id:
+#  - orcid:0000-0002-7356-1779
+#  - orcid:0000-0002-6601-2165
+</code></pre></div>
+<p><strong>Description</strong>: The ORCIDs of two creators of a mapping set, in the metadata block of a SSSOM/TSV file, where the values of a multivalued slot are written as a YAML list.</p>
 </div>
 <h2 id="schema-developer-documentation">Schema developer documentation</h2>
 <details><summary>LinkML source</summary>
 
 
 <pre><code class="language-yaml">name: creator_id
+annotations:
+  examples_tsv:
+    tag: examples_tsv
+    value:
+    - value: orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165
+      description: The ORCIDs of two creators of a mapping, in the mappings block
+        of a SSSOM/TSV file, where the values of a multivalued slot are separated
+        by `|` characters.
+    - value: '#creator_id:
+
+        #  - orcid:0000-0002-7356-1779
+
+        #  - orcid:0000-0002-6601-2165'
+      description: The ORCIDs of two creators of a mapping set, in the metadata block
+        of a SSSOM/TSV file, where the values of a multivalued slot are written as
+        a YAML list.
 description: Identifies the persons or groups responsible for the creation of the
   mapping. The creator is the agent that put the mapping in its published form, which
   may be different from the author, which is a person that was actively involved in
   the assertion of the mapping. Recommended to be a list of ORCIDs or otherwise identifying
   URIs.
 examples:
-- value: orcid:0000-0002-7356-1779|orcid:0000-0002-6601-2165
-  description: The ORCID of the (multiple) creators of the mapping. Note that this
-    is how the example would look like specifically in the SSSOM/TSV format, where
-    multivalued slots such as `creator_id` are represented as single strings containing
-    `|`-separated values.
 - value: orcid:0000-0002-7356-1779
   description: The ORCID of the creator of the mapping.
 from_schema: https://w3id.org/sssom/schema/

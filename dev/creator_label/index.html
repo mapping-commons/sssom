@@ -996,6 +996,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples-in-sssomtsv" class="md-nav__link">
+    Examples in SSSOM/TSV
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#schema-developer-documentation" class="md-nav__link">
     Schema developer documentation
   </a>
@@ -1035,33 +1042,56 @@
 </ul>
 <h2 id="examples">Examples</h2>
 <div class="admonition example">
-<p class="admonition-title">Example: Nicolas Matentzoglu|Chris Mungall</p>
-<p><strong>Example value</strong>:</p>
-<p><code>Nicolas Matentzoglu|Chris Mungall</code></p>
-<p><strong>Description</strong>: The human-readable names of the (multiple) creators of the mapping. Note that this is how the example would look like specifically in the SSSOM/TSV format, where multivalued slots such as <code>creator_label</code> are represented as single strings containing <code>|</code>-separated values.</p>
-</div>
-<div class="admonition example">
 <p class="admonition-title">Example: Nicolas Matentzoglu</p>
 <p><strong>Example value</strong>:</p>
 <p><code>Nicolas Matentzoglu</code></p>
 <p><strong>Description</strong>: The human-readable name of the creator of the mapping.</p>
+</div>
+<h2 id="examples-in-sssomtsv">Examples in SSSOM/TSV</h2>
+<p>These examples show how values of this slot are written in the <a href="../spec-formats-tsv/">SSSOM/TSV</a> serialisation.</p>
+<div class="admonition example">
+<p class="admonition-title">Example in SSSOM/TSV</p>
+<p><strong>Value in SSSOM/TSV</strong>:</p>
+<div class="highlight"><pre><span></span><code>Nicolas Matentzoglu|Chris Mungall
+</code></pre></div>
+<p><strong>Description</strong>: The human-readable names of two creators of a mapping, in the mappings block of a SSSOM/TSV file, where the values of a multivalued slot are separated by <code>|</code> characters.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Example in SSSOM/TSV</p>
+<p><strong>Value in SSSOM/TSV</strong>:</p>
+<div class="highlight"><pre><span></span><code>#creator_label:
+#  - Nicolas Matentzoglu
+#  - Chris Mungall
+</code></pre></div>
+<p><strong>Description</strong>: The human-readable names of two creators of a mapping set, in the metadata block of a SSSOM/TSV file, where the values of a multivalued slot are written as a YAML list.</p>
 </div>
 <h2 id="schema-developer-documentation">Schema developer documentation</h2>
 <details><summary>LinkML source</summary>
 
 
 <pre><code class="language-yaml">name: creator_label
+annotations:
+  examples_tsv:
+    tag: examples_tsv
+    value:
+    - value: Nicolas Matentzoglu|Chris Mungall
+      description: The human-readable names of two creators of a mapping, in the mappings
+        block of a SSSOM/TSV file, where the values of a multivalued slot are separated
+        by `|` characters.
+    - value: '#creator_label:
+
+        #  - Nicolas Matentzoglu
+
+        #  - Chris Mungall'
+      description: The human-readable names of two creators of a mapping set, in the
+        metadata block of a SSSOM/TSV file, where the values of a multivalued slot
+        are written as a YAML list.
 description: A string representing the creator of this mapping. This should only be
   used in the absence of a proper semantic identifier (which would be stored in creator_id)
   for that creator. It is not expected that there should be any link between creator_id
   and creator_label; in particular, creator_label is not intended to provide a human-friendly
   version of an identifier in creator_id.
 examples:
-- value: Nicolas Matentzoglu|Chris Mungall
-  description: The human-readable names of the (multiple) creators of the mapping.
-    Note that this is how the example would look like specifically in the SSSOM/TSV
-    format, where multivalued slots such as `creator_label` are represented as single
-    strings containing `|`-separated values.
 - value: Nicolas Matentzoglu
   description: The human-readable name of the creator of the mapping.
 from_schema: https://w3id.org/sssom/schema/

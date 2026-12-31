@@ -996,6 +996,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples-in-sssomtsv" class="md-nav__link">
+    Examples in SSSOM/TSV
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#see-also" class="md-nav__link">
     See Also
   </a>
@@ -1047,11 +1054,14 @@
 <p><code>mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a</code></p>
 <p><strong>Description</strong>: A single value can be used when inverting the mapping mesh:C000089-skos:exactMatch-CHEBI:28646, represented with the <a href="https://github.com/ts4nfdi/mapping-sameness-identifier">mapping sameness identifier (MSI)</a> <code>36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a</code>, to get mapping CHEBI:28646-skos:exactMatch-mesh:C000089</p>
 </div>
+<h2 id="examples-in-sssomtsv">Examples in SSSOM/TSV</h2>
+<p>These examples show how values of this slot are written in the <a href="../spec-formats-tsv/">SSSOM/TSV</a> serialisation.</p>
 <div class="admonition example">
-<p class="admonition-title">Example: mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a|mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e</p>
-<p><strong>Example value</strong>:</p>
-<p><code>mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a|mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e</code></p>
-<p><strong>Description</strong>: The mappings mesh:C000089-skos:exactMatch-CHEBI:28646 and CHEBI:28646-skos:exactMatch-cas:645-92-1, whose <a href="https://github.com/ts4nfdi/mapping-sameness-identifier">mapping sameness identifiers (MSIs)</a> are respectively <code>mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a</code> and <code>mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e</code>, can be used to infer mesh:C000089-skos:exactMatch-cas:645-92-1.</p>
+<p class="admonition-title">Example in SSSOM/TSV</p>
+<p><strong>Value in SSSOM/TSV</strong>:</p>
+<div class="highlight"><pre><span></span><code>mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a|mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e
+</code></pre></div>
+<p><strong>Description</strong>: The mappings mesh:C000089-skos:exactMatch-CHEBI:28646 and CHEBI:28646-skos:exactMatch-cas:645-92-1, whose <a href="https://github.com/ts4nfdi/mapping-sameness-identifier">mapping sameness identifiers (MSIs)</a> are respectively <code>mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a</code> and <code>mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e</code>, can be used to infer mesh:C000089-skos:exactMatch-cas:645-92-1. In the mappings block of a SSSOM/TSV file, the values of a multivalued slot are separated by <code>|</code> characters.</p>
 </div>
 <h2 id="see-also">See Also</h2>
 <p>These are some relevant resources you might find useful to get additional information about the element,
@@ -1072,6 +1082,17 @@ annotations:
   added_in:
     tag: added_in
     value: '1.1'
+  examples_tsv:
+    tag: examples_tsv
+    value:
+    - value: mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a|mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e
+      description: The mappings mesh:C000089-skos:exactMatch-CHEBI:28646 and CHEBI:28646-skos:exactMatch-cas:645-92-1,
+        whose [mapping sameness identifiers (MSIs)](https://github.com/ts4nfdi/mapping-sameness-identifier)
+        are respectively `mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a`
+        and `mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e`,
+        can be used to infer mesh:C000089-skos:exactMatch-cas:645-92-1. In the mappings
+        block of a SSSOM/TSV file, the values of a multivalued slot are separated
+        by `|` characters.
 description: A set of identifiers referring to mappings (i.e., subject-predicate-object-predicate
   modifier quadruple) that were used to derive this mapping, e.g., through mapping
   chaining or inversion.
@@ -1081,12 +1102,6 @@ examples:
     represented with the [mapping sameness identifier (MSI)](https://github.com/ts4nfdi/mapping-sameness-identifier)
     `36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a`, to get mapping
     CHEBI:28646-skos:exactMatch-mesh:C000089
-- value: mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a|mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e
-  description: The mappings mesh:C000089-skos:exactMatch-CHEBI:28646 and CHEBI:28646-skos:exactMatch-cas:645-92-1,
-    whose [mapping sameness identifiers (MSIs)](https://github.com/ts4nfdi/mapping-sameness-identifier)
-    are respectively `mapping:36a1f9244ea7641a90987c82f33c25c0c13712ee8f48207b2a0825f8a4e4e26a`
-    and `mapping:bb768f0b1e1643298f4df1a381001f6ed68fcc8fff49b371f0235b51dbab9e1e`,
-    can be used to infer mesh:C000089-skos:exactMatch-cas:645-92-1.
 from_schema: https://w3id.org/sssom/schema/
 see_also:
 - https://github.com/mapping-commons/sssom/issues/537
