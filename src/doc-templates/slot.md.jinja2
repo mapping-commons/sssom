@@ -71,6 +71,24 @@
 {% endfor %}
 {% endif -%}
 
+{% if element.annotations and element.annotations.examples_tsv %}
+## Examples in SSSOM/TSV
+
+These examples show how values of this slot are written in the [SSSOM/TSV](spec-formats-tsv.md) serialisation.
+
+{% for x in element.annotations.examples_tsv.value -%}
+!!! example "Example in SSSOM/TSV"
+
+    <strong>Value in SSSOM/TSV</strong>:
+
+{# Indented code block, as fenced code inside an admonition does not render without pymdownx.superfences #}
+{{ x.value | indent(8, first=True) }}
+
+    {% if x.description %}<strong>Description</strong>: {{ x.description }}{% endif %}
+
+{% endfor %}
+{% endif -%}
+
 {% if element.comments -%}
 ## Comments
 
