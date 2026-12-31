@@ -7,7 +7,7 @@
 #license: "https://creativecommons.org/publicdomain/zero/1.0/"
 #creator_id:
 #  - orcid:0000-0002-7356-1779
-#mapping_provider: "https://w3id.org/sssom/core_team"
+#mapping_provider: "https://w3id.org/sssom"
 #curation_rule_text:
 #  - Human and mouse phenotypes that inhere in homologous structures and exhibit the same phenotypic quality are considered exact matches.
 #comment: This is an example file for the SSSOM for illustration only. Its contents are entirely fabricated.
