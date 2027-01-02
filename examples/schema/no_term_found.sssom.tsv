@@ -9,7 +9,7 @@
 #subject_source: obo:hp
 #object_source: obo:mp
 #license: "https://creativecommons.org/publicdomain/zero/1.0/"
-#mapping_provider: "https://w3id.org/sssom/core_team"
+#mapping_provider: "https://w3id.org/sssom"
 #comment: This is an example file for the SSSOM for illustration only. Its contents are entirely fabricated.
 subject_id	predicate_id	object_id	mapping_justification
 HP:0009124	skos:exactMatch	MP:0000003	semapv:ManualMappingCuration
